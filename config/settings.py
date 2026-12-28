@@ -60,6 +60,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'rest_framework',
+
+    'hospitals',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -108,8 +111,10 @@ else:
     }
 
 
-# Password validation
+# Staff accounts and password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
+
+AUTH_USER_MODEL = 'accounts.User'
 
 AUTH_PASSWORD_VALIDATORS = [
     {
