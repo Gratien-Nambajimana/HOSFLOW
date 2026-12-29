@@ -12,6 +12,8 @@
     <dd>{{ patient.get_sex_display|default:"—" }}</dd>
     <dt>{% translate "Phone number" %}</dt>
     <dd>{{ patient.phone|default:"—" }}</dd>
+    <dt>{% translate "Receives SMS" %}</dt>
+    <dd>{% if patient.sms_consent %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}</dd>
     <dt>{% translate "Preferred language" %}</dt>
     <dd>{{ patient.get_preferred_language_display }}</dd>
   </dl>

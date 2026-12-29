@@ -22,6 +22,7 @@ class PatientForm(forms.ModelForm):
             'is_birth_date_estimated',
             'sex',
             'phone',
+            'sms_consent',
             'preferred_language',
         ]
         widgets = {

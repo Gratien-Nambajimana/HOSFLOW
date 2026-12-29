@@ -5,7 +5,7 @@ from django.utils.translation import gettext_lazy as _
 from hospitals.models import Service
 
 from .models import User
-from .permissions import CARE_ROLES
+from .permissions import ROOM_ROLES
 
 STAFF_FIELDS = ['username', 'first_name', 'last_name', 'role', 'services']
 
@@ -23,8 +23,8 @@ class StaffFormMixin:
 
     def clean(self):
         data = super().clean()
-        if data.get('services') and data.get('role') not in CARE_ROLES:
-            self.add_error('services', _('Only nurses and doctors work in a service.'))
+        if data.get('services') and data.get('role') not in ROOM_ROLES:
+            self.add_error('services', _('Receptionists and administrators do not work in a service.'))
         return data
 
 

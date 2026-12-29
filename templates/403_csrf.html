@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "This page is out of date" %}{% endblock %}
+{% block content %}
+  <h1>{% translate "This page is out of date" %}</h1>
+  <p>{% translate "Nothing was changed. This happens when someone logs in or out in another tab. Open the page again and retry." %}</p>
+  <p><a class="button" href="{% url 'home' %}">{% translate "Go to the start page" %}</a></p>
+{% endblock %}

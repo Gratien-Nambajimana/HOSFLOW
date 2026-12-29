@@ -11,6 +11,8 @@ class User(AbstractUser):
         RECEPTIONIST = 'receptionist', _('Receptionist')
         NURSE = 'nurse', _('Nurse')
         DOCTOR = 'doctor', _('Doctor')
+        # For example a pharmacist or a laboratory technician
+        SERVICE_STAFF = 'service_staff', _('Service staff')
         ADMINISTRATOR = 'administrator', _('Administrator')
 
     # PROTECT: a hospital cannot be deleted while it still has staff.
@@ -26,13 +28,13 @@ class User(AbstractUser):
         _('role'), max_length=20, choices=Role.choices, blank=True
     )
 
-    # Nurses and doctors see only the patients waiting for these services.
+    # Staff who call patients see only those waiting for these services.
     services = models.ManyToManyField(
         'hospitals.Service',
         verbose_name=_('services'),
         related_name='staff',
         blank=True,
-        help_text=_('For nurses and doctors: the services they work in.'),
+        help_text=_('For nurses, doctors and service staff: where they work.'),
     )
 
     class Meta(AbstractUser.Meta):

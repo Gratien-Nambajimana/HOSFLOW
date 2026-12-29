@@ -947,3 +947,102 @@ msgstr ""
 msgid "Log in"
 msgstr "Se connecter"
 
+#: accounts/forms.py:27
+msgid "Receptionists and administrators do not work in a service."
+msgstr "Les réceptionnistes et les administrateurs ne travaillent pas dans un service."
+
+#: accounts/models.py:15
+msgid "Service staff"
+msgstr "Personnel de service"
+
+#: accounts/models.py:37
+msgid "For nurses, doctors and service staff: where they work."
+msgstr "Pour les infirmiers, les médecins et le personnel de service : où ils travaillent."
+
+#: notifications/models.py:45
+msgid "Ticket given"
+msgstr "Ticket donné"
+
+#: notifications/models.py:46
+msgid "Turn is near"
+msgstr "Tour proche"
+
+#: notifications/models.py:49
+msgid "To be sent"
+msgstr "À envoyer"
+
+#: notifications/models.py:50
+msgid "Being sent"
+msgstr "Envoi en cours"
+
+#: notifications/models.py:51
+msgid "Sent"
+msgstr "Envoyé"
+
+#: notifications/models.py:52
+msgid "Failed"
+msgstr "Échec"
+
+#: notifications/models.py:53
+msgid "No longer needed"
+msgstr "Plus nécessaire"
+
+#: notifications/models.py:61
+msgid "message"
+msgstr "message"
+
+#: notifications/models.py:65
+msgid "attempts"
+msgstr "tentatives"
+
+#: notifications/models.py:66
+msgid "next attempt"
+msgstr "prochaine tentative"
+
+#: notifications/models.py:68
+msgid "sent at"
+msgstr "envoyé à"
+
+#: notifications/models.py:71
+msgid "SMS message"
+msgstr "SMS"
+
+#: notifications/models.py:72
+msgid "SMS messages"
+msgstr "SMS"
+
+#: patients/models.py:82
+msgid "agrees to receive SMS"
+msgstr "accepte de recevoir des SMS"
+
+#: patients/models.py:84
+msgid "Ask the patient first. Messages contain only the ticket number."
+msgstr "Demandez d’abord au patient. Les messages contiennent seulement le numéro du ticket."
+
+#: patients/models.py:151
+msgid "Enter a phone number, or untick this box."
+msgstr "Entrez un numéro de téléphone, ou décochez cette case."
+
+#: patients/templates/patients/detail.html:15
+msgid "Receives SMS"
+msgstr "Reçoit des SMS"
+
+#: patients/templates/patients/detail.html:16
+msgid "Yes"
+msgstr "Oui"
+
+#: patients/templates/patients/detail.html:16
+msgid "No"
+msgstr "Non"
+
+#: templates/403_csrf.html:3 templates/403_csrf.html:5
+msgid "This page is out of date"
+msgstr "Cette page n’est plus à jour"
+
+#: templates/403_csrf.html:6
+msgid "Nothing was changed. This happens when someone logs in or out in another tab. Open the page again and retry."
+msgstr "Rien n’a été modifié. Cela arrive quand quelqu’un se connecte ou se déconnecte dans un autre onglet. Ouvrez de nouveau la page et réessayez."
+
+#: templates/403_csrf.html:7
+msgid "Go to the start page"
+msgstr "Aller à la page d’accueil"

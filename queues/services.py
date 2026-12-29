@@ -38,7 +38,7 @@ def tickets_for(user):
 
 
 def rooms_for(user):
-    """Open rooms of the services this nurse or doctor is assigned to."""
+    """Open rooms of the services this staff member is assigned to."""
     return Room.objects.filter(
         hospital_id=user.hospital_id,
         is_active=True,

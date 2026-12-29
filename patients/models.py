@@ -78,6 +78,11 @@ class Patient(models.Model):
         # International format. Rwandan numbers have 9 digits after +250.
         validators=[RegexValidator(r'^\+(250[0-9]{9}|(?!250)[1-9][0-9]{7,14})\Z')],
     )
+    sms_consent = models.BooleanField(
+        _('agrees to receive SMS'),
+        default=False,
+        help_text=_('Ask the patient first. Messages contain only the ticket number.'),
+    )
     preferred_language = models.CharField(
         _('preferred language'),
         max_length=2,
@@ -142,6 +147,8 @@ class Patient(models.Model):
             errors['is_unidentified'] = _(
                 'Both names are filled in, so untick "identity unknown".'
             )
+        if self.sms_consent and not self.phone:
+            errors['sms_consent'] = _('Enter a phone number, or untick this box.')
         if self.date_of_birth:
             today = timezone.localdate()
             oldest = today - datetime.timedelta(days=MAX_AGE_YEARS * 366)

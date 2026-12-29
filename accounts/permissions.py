@@ -9,7 +9,10 @@ from .models import User
 
 Role = User.Role
 RECEPTION_ROLES = frozenset({Role.RECEPTIONIST, Role.NURSE})
+# Only these roles may decide what is urgent.
 CARE_ROLES = frozenset({Role.NURSE, Role.DOCTOR})
+# These roles work in a room and call patients.
+ROOM_ROLES = CARE_ROLES | {Role.SERVICE_STAFF}
 MAX_ID = 2**63 - 1
 
 

@@ -5,7 +5,12 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views import View
 
-from accounts.permissions import CARE_ROLES, RECEPTION_ROLES, RoleRequiredMixin
+from accounts.permissions import (
+    CARE_ROLES,
+    RECEPTION_ROLES,
+    ROOM_ROLES,
+    RoleRequiredMixin,
+)
 from audit.models import AuditLog
 from audit.services import record
 from hospitals.models import Room
@@ -61,7 +66,7 @@ class TicketCreateView(PatientAccessMixin, View):
 class TicketView(RoleRequiredMixin, View):
     """The page that is printed. It must never show who the patient is."""
 
-    roles = RECEPTION_ROLES | CARE_ROLES
+    roles = RECEPTION_ROLES | ROOM_ROLES
 
     def get(self, request, pk):
         ticket = get_object_or_404(
@@ -100,7 +105,7 @@ class TicketCancelView(PatientAccessMixin, View):
 
 
 class RoomChooseView(RoleRequiredMixin, View):
-    roles = CARE_ROLES
+    roles = ROOM_ROLES
 
     def get(self, request):
         rooms = services.rooms_for(request.user)
@@ -118,7 +123,7 @@ class RoomChooseView(RoleRequiredMixin, View):
 class RoomMixin(RoleRequiredMixin):
     """Finds the room chosen earlier, or sends the user to choose one."""
 
-    roles = CARE_ROLES
+    roles = ROOM_ROLES
 
     def get_room(self):
         # Checked every time: the assignment may have changed since.
@@ -130,7 +135,7 @@ class RoomMixin(RoleRequiredMixin):
 
 
 class RoomView(RoomMixin, View):
-    """The working page of a nurse or doctor."""
+    """The working page of everyone who calls patients."""
 
     def get(self, request):
         room = self.get_room()
@@ -150,6 +155,7 @@ class RoomView(RoomMixin, View):
                     'visit__patient'
                 ),
                 'missed': missed.select_related('visit__patient'),
+                'can_decide_urgency': request.user.role in CARE_ROLES,
                 'finish_form': FinishForm(user=request.user, room=room),
             },
         )
@@ -157,6 +163,11 @@ class RoomView(RoomMixin, View):
 
 class RoomActionView(RoomMixin, View):
     """One button press on the room page."""
+
+    def test_func(self):
+        if self.kwargs['action'] in {'urgent', 'not-urgent'}:
+            self.roles = CARE_ROLES
+        return super().test_func()
 
     ticket_actions = {
         'call-missed': services.call_missed,

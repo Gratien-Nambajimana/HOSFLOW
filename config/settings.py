@@ -198,6 +198,10 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
+# SMS, sent by "manage.py send_sms". The test sender never reaches a real phone.
+SMS_SENDER = env('SMS_SENDER', default='notifications.senders.TestSender')
+
+
 # Django REST Framework
 # https://www.django-rest-framework.org/api-guide/settings/
 

@@ -36,7 +36,7 @@
 
   <h2>{% translate "Waiting" %} ({{ waiting|length }})</h2>
   {% if waiting %}
-    <p class="helptext">{% translate "Only you decide what is urgent. HOSFLOW never does." %}</p>
+    {% if can_decide_urgency %}<p class="helptext">{% translate "Only you decide what is urgent. HOSFLOW never does." %}</p>{% endif %}
     <table>
       <thead><tr><th>{% translate "Ticket" %}</th><th>{% translate "Name" %}</th><th>{% translate "Since" %}</th><th>{% translate "Urgency" %}</th></tr></thead>
       <tbody>
@@ -46,8 +46,9 @@
             <td>{% include "queues/_name.html" with patient=ticket.visit.patient %}</td>
             <td>{{ ticket.created_at|date:"H:i" }}</td>
             <td>
-              {% if ticket.is_urgent %}
-                <strong>{% translate "Urgent" %}</strong>
+              {% if ticket.is_urgent %}<strong>{% translate "Urgent" %}</strong>{% endif %}
+              {% if not can_decide_urgency %}
+              {% elif ticket.is_urgent %}
                 {% include "queues/_action.html" with action="not-urgent" label=_("Not urgent") style="secondary" %}
               {% else %}
                 {% include "queues/_action.html" with action="urgent" label=_("Mark urgent") style="secondary" %}

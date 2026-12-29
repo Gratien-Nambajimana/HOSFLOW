@@ -979,3 +979,102 @@ msgid ""
 "sensitive."
 msgstr "Izina ukoresha cyangwa ijambobanga si byo. Ongera ugerageze."
 
+#: accounts/forms.py:27
+msgid "Receptionists and administrators do not work in a service."
+msgstr "Abakira abantu n'abayobozi ntibakora muri serivisi."
+
+#: accounts/models.py:15
+msgid "Service staff"
+msgstr "Umukozi wa serivisi"
+
+#: accounts/models.py:37
+msgid "For nurses, doctors and service staff: where they work."
+msgstr "Ku baforomo, abaganga n'abakozi ba serivisi: aho bakorera."
+
+#: notifications/models.py:45
+msgid "Ticket given"
+msgstr ""
+
+#: notifications/models.py:46
+msgid "Turn is near"
+msgstr ""
+
+#: notifications/models.py:49
+msgid "To be sent"
+msgstr ""
+
+#: notifications/models.py:50
+msgid "Being sent"
+msgstr ""
+
+#: notifications/models.py:51
+msgid "Sent"
+msgstr ""
+
+#: notifications/models.py:52
+msgid "Failed"
+msgstr ""
+
+#: notifications/models.py:53
+msgid "No longer needed"
+msgstr ""
+
+#: notifications/models.py:61
+msgid "message"
+msgstr ""
+
+#: notifications/models.py:65
+msgid "attempts"
+msgstr ""
+
+#: notifications/models.py:66
+msgid "next attempt"
+msgstr ""
+
+#: notifications/models.py:68
+msgid "sent at"
+msgstr ""
+
+#: notifications/models.py:71
+msgid "SMS message"
+msgstr ""
+
+#: notifications/models.py:72
+msgid "SMS messages"
+msgstr ""
+
+#: patients/models.py:82
+msgid "agrees to receive SMS"
+msgstr "yemera kwakira SMS"
+
+#: patients/models.py:84
+msgid "Ask the patient first. Messages contain only the ticket number."
+msgstr "Banza ubaze umurwayi. Ubutumwa burimo nimero y'itike gusa."
+
+#: patients/models.py:151
+msgid "Enter a phone number, or untick this box."
+msgstr "Andika nimero ya telefone, cyangwa ukureho aka kamenyetso."
+
+#: patients/templates/patients/detail.html:15
+msgid "Receives SMS"
+msgstr "Yakira SMS"
+
+#: patients/templates/patients/detail.html:16
+msgid "Yes"
+msgstr "Yego"
+
+#: patients/templates/patients/detail.html:16
+msgid "No"
+msgstr "Oya"
+
+#: templates/403_csrf.html:3 templates/403_csrf.html:5
+msgid "This page is out of date"
+msgstr "Uru rupapuro ntirukigezweho"
+
+#: templates/403_csrf.html:6
+msgid "Nothing was changed. This happens when someone logs in or out in another tab. Open the page again and retry."
+msgstr "Nta cyahindutse. Ibi bibaho iyo umuntu yinjiye cyangwa asohotse ahandi muri iyi mudasobwa. Ongera ufungure urupapuro maze ugerageze."
+
+#: templates/403_csrf.html:7
+msgid "Go to the start page"
+msgstr "Jya ku rupapuro rubanza"

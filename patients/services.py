@@ -20,7 +20,7 @@ IDENTITY_FIELDS = {'family_name', 'given_name', 'date_of_birth', 'phone'}
 # If all of these match, a repeated form is a double click.
 FORM_FIELDS = [
     'family_name', 'given_name', 'is_unidentified', 'date_of_birth',
-    'is_birth_date_estimated', 'sex', 'phone', 'preferred_language',
+    'is_birth_date_estimated', 'sex', 'phone', 'sms_consent', 'preferred_language',
 ]
 
 

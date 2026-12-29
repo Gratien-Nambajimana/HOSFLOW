@@ -68,6 +68,13 @@ class AccessTests(PatientTestCase):
         header = self.client.get(detail(self.patient.pk)).headers['Cache-Control']
         self.assertIn('no-store', header)
 
+    def test_outdated_page_gets_a_clear_message(self):
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.receptionist)
+        response = client.post(CREATE, self.form_data())
+        self.assertContains(response, 'This page is out of date', status_code=403)
+        self.assertFalse(Patient.objects.filter(phone='+250788123456').exists())
+
     def test_forms_need_a_csrf_token(self):
         client = Client(enforce_csrf_checks=True)
         client.force_login(self.receptionist)
@@ -81,7 +88,10 @@ class RegistrationTests(PatientTestCase):
     def test_register_and_log(self):
         response = self.client.post(CREATE, self.form_data())
         patient = Patient.objects.get()
-        self.assertRedirects(response, detail(patient.pk))
+        # Straight to the next step: a new patient needs a ticket.
+        self.assertRedirects(
+            response, reverse('queues:ticket_create', args=[patient.pk])
+        )
         self.assertEqual(patient.hospital, self.hospital)
         self.assertEqual(patient.created_by, self.receptionist)
         self.assertTrue(

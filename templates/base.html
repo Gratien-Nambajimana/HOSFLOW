@@ -14,7 +14,7 @@
         {% if user.role == 'receptionist' or user.role == 'nurse' %}
           <a href="{% url 'patients:search' %}">{% translate "Patients" %}</a>
         {% endif %}
-        {% if user.role == 'nurse' or user.role == 'doctor' %}
+        {% if user.role == 'nurse' or user.role == 'doctor' or user.role == 'service_staff' %}
           <a href="{% url 'queues:room' %}">{% translate "My room" %}</a>
         {% endif %}
         {% if user.role == 'administrator' %}

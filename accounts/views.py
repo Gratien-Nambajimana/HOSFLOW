@@ -25,7 +25,7 @@ class HomeView(LoginRequiredMixin, View):
         user = request.user
         if user.role == Role.ADMINISTRATOR:
             return redirect('analytics:report')
-        if user.role == Role.DOCTOR:
+        if user.role in {Role.DOCTOR, Role.SERVICE_STAFF}:
             return redirect('queues:room')
         if user.role == Role.NURSE and user.services.exists():
             return redirect('queues:room')

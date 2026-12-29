@@ -45,6 +45,7 @@ python manage.py runserver
 | Receptionist | Find, register, edit and hide patients; give and cancel tickets |
 | Nurse | The same, and call patients of their own services |
 | Doctor | See and call only patients waiting for their own services |
+| Service staff | See and call patients of their own services, e.g. pharmacy; cannot mark urgency |
 | Administrator | Staff accounts, reports, restoring hidden records; no patient names |
 
 ## Code
@@ -55,12 +56,26 @@ python manage.py runserver
 | `hospitals` | Hospital, services, rooms |
 | `patients` | Registration, search, duplicate warnings |
 | `queues` | Visits, tickets, calling patients |
-| `notifications` | Waiting-room screen and announcements |
+| `notifications` | Waiting-room screen, announcements and SMS |
 | `navigation` | Directions |
 | `analytics` | Totals for administrators |
 | `audit` | Permanent logbook |
 
 The rules of each app are in its `services.py`; views only handle pages.
+
+## SMS (optional)
+
+Patients who agree get an SMS with their number, and another when at most three
+people are before them. Messages never contain a name, service or illness. Keep
+this running next to the server:
+
+```powershell
+python manage.py send_sms
+```
+
+By default it only **shows** messages in the terminal. To send real ones, add a
+sender for the chosen SMS company or GSM modem in `notifications/senders.py` and
+set `SMS_SENDER` in `.env`. The words are in `notifications/texts.py`.
 
 ## Tests
 
@@ -102,6 +117,8 @@ a draft and must be checked by a Kinyarwanda speaker.
 - [ ] The server's disk is encrypted, and it has a battery (UPS)
 - [ ] A Kinyarwanda speaker has checked all texts
 - [ ] The hospital has confirmed its duties under Law No. 058/2021 on personal data
+- [ ] If SMS is used: a real sender is connected, and the hospital has agreed terms
+      with the SMS company, which will see patients' phone numbers
 - [ ] Staff have practised with invented patients
 
 ### If the power or server fails

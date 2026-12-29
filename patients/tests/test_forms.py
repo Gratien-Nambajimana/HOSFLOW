@@ -55,6 +55,13 @@ class PatientFormTests(PatientTestCase):
         self.assertIn('is_unidentified', self.errors(is_unidentified='on'))
         self.assertFalse(self.errors(is_unidentified='on', family_name=''))
 
+    def test_sms_needs_a_phone_and_is_off_by_default(self):
+        self.assertIn('sms_consent', self.errors(phone='', sms_consent='on'))
+        self.assertFalse(self.errors(sms_consent='on'))
+        form = PatientForm(self.form_data())
+        self.assertTrue(form.is_valid())
+        self.assertFalse(form.cleaned_data['sms_consent'])
+
     def test_estimated_needs_a_date(self):
         self.assertIn(
             'date_of_birth', self.errors(date_of_birth='', is_birth_date_estimated='on')
@@ -64,5 +71,6 @@ class PatientFormTests(PatientTestCase):
         self.assertEqual(
             set(PatientForm().fields),
             {'is_unidentified', 'family_name', 'given_name', 'date_of_birth',
-             'is_birth_date_estimated', 'sex', 'phone', 'preferred_language'},
+             'is_birth_date_estimated', 'sex', 'phone', 'sms_consent',
+             'preferred_language'},
         )

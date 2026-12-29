@@ -17,6 +17,7 @@ STAFF = [
     ('demo_reception', User.Role.RECEPTIONIST, []),
     ('demo_nurse', User.Role.NURSE, ['Consultation', 'Laboratory']),
     ('demo_doctor', User.Role.DOCTOR, ['Consultation']),
+    ('demo_pharmacy', User.Role.SERVICE_STAFF, ['Pharmacy']),
     ('demo_admin', User.Role.ADMINISTRATOR, []),
 ]
 PATIENTS = [('Demo', 'Alpha', 'rw'), ('Demo', 'Bravo', 'en'), ('Demo', 'Charlie', 'fr')]

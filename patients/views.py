@@ -113,6 +113,8 @@ class HiddenPatientsView(RoleRequiredMixin, View):
 class PatientFormView(PatientAccessMixin, View):
     """Shared steps for registering and editing: validate, warn, then save."""
 
+    next_page = None
+
     def save(self, form, reviewed):
         raise NotImplementedError
 
@@ -139,10 +141,12 @@ class PatientFormView(PatientAccessMixin, View):
         except services.EditConflict:
             return self.show(form, conflict=True)
         messages.success(self.request, _('Patient saved.'))
-        return redirect('patients:detail', pk=patient.pk)
+        return redirect(self.next_page, pk=patient.pk)
 
 
 class PatientCreateView(PatientFormView):
+    next_page = 'queues:ticket_create'  # a new patient came for a service
+
     def get(self, request):
         return self.show(PatientForm())
 
@@ -160,6 +164,8 @@ class PatientCreateView(PatientFormView):
 
 
 class PatientUpdateView(PatientFormView):
+    next_page = 'patients:detail'
+
     def get_patient(self, pk):
         return get_object_or_404(services.patients_for(self.request.user), pk=pk)
 

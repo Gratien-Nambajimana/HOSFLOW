@@ -55,7 +55,7 @@ class CallingTests(CallingTestCase):
         self.assertEqual(services.call_next(self.doctor, self.room), self.next)
 
     def test_only_nurses_and_doctors_decide_urgency(self):
-        for role in (User.Role.RECEPTIONIST, User.Role.ADMINISTRATOR):
+        for role in set(User.Role) - {User.Role.NURSE, User.Role.DOCTOR}:
             user = self.staff(f'x-{role}', role)
             with self.subTest(role=role), self.assertRaises(PermissionDenied):
                 services.set_urgent(user, self.room, self.next.pk, True)
@@ -179,6 +179,23 @@ class RoomPageTests(CallingTestCase):
         self.client.force_login(self.receptionist)
         self.assertEqual(self.client.get(ROOM).status_code, 403)
         self.assertEqual(self.client.post(action('urgent'), {'ticket': 1}).status_code, 403)
+
+    def test_service_staff_call_patients_but_do_not_decide_urgency(self):
+        pharmacist = self.staff('pharmacist', User.Role.SERVICE_STAFF)
+        pharmacist.services.add(self.consultation)
+        self.client.force_login(pharmacist)
+        self.assertRedirects(
+            self.client.get('/'), ROOM, fetch_redirect_response=False)
+        self.choose()
+        self.assertNotContains(self.client.get(ROOM), 'Mark urgent')
+        for name in ('urgent', 'not-urgent'):
+            self.assertEqual(self.press(name, self.next).status_code, 403)
+        self.next.refresh_from_db()
+        self.assertFalse(self.next.is_urgent)
+        self.press('call-next')
+        self.assertContains(self.press('start', self.first), 'Finished')
+        for url in (reverse('patients:search'), reverse('patients:create')):
+            self.assertEqual(self.client.get(url).status_code, 403)
 
     def test_opening_the_list_is_logged(self):
         self.choose()
