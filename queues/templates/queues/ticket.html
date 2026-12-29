@@ -8,11 +8,17 @@
     <p class="ticket-number">{{ ticket.reference }}</p>
     <p><strong>{{ service_name }}</strong></p>
     <p>{{ texts.wait }}</p>
+    {% if place %}
+      <div class="ticket-directions">
+        <p><strong>{{ texts.where }}: {{ place }}</strong></p>
+        <ol>{% for step in steps %}<li>{{ step }}</li>{% endfor %}</ol>
+      </div>
+    {% endif %}
     <p>{{ ticket.created_at|date:"d/m/Y H:i" }}</p>
   </section>
   <p class="no-print">
     <button type="button" data-print>{% translate "Print" %}</button>
-    <a href="{% url 'patients:search' %}">{% translate "Next patient" %}</a>
+    <a href="{% url 'home' %}">{% translate "Next patient" %}</a>
   </p>
   <script src="{% static 'js/print.js' %}" defer></script>
 {% endblock %}

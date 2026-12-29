@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Choose your room" %}{% endblock %}
+{% block content %}
+  <h1>{% translate "Choose your room" %}</h1>
+  {% if rooms %}
+    <form method="post" class="choices">
+      {% csrf_token %}
+      {% for room in rooms %}
+        <button name="room" value="{{ room.pk }}">{{ room.name }} · {{ room.service.name }}</button>
+      {% endfor %}
+    </form>
+  {% else %}
+    <p>{% translate "You have no room yet. Ask your administrator to assign you to a service that has a room." %}</p>
+  {% endif %}
+{% endblock %}

@@ -7,7 +7,7 @@
     <dt>{% translate "Name" %}</dt>
     <dd>{% if patient.full_name %}{{ patient.full_name }}{% else %}{% translate "Identity unknown" %}{% endif %}</dd>
     <dt>{% translate "Date of birth" %}</dt>
-    <dd>{{ patient.date_of_birth|default:"—" }}{% if patient.is_birth_date_estimated %} ({% translate "estimated" %}){% endif %}</dd>
+    <dd>{{ patient.date_of_birth|date:"d/m/Y"|default:"—" }}{% if patient.is_birth_date_estimated %} ({% translate "estimated" %}){% endif %}</dd>
     <dt>{% translate "Sex" %}</dt>
     <dd>{{ patient.get_sex_display|default:"—" }}</dd>
     <dt>{% translate "Phone number" %}</dt>

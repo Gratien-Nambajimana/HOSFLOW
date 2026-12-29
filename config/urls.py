@@ -17,13 +17,22 @@ Including another URLconf
 from django.contrib import admin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import include, path
-from django.views.generic import RedirectView
+
+from accounts.views import HomeView, OwnPasswordView
+from navigation.views import directions
 
 urlpatterns = [
-    path('', RedirectView.as_view(pattern_name='patients:search')),
+    path('', HomeView.as_view(), name='home'),
+    path('i18n/', include('django.conf.urls.i18n')),
     path('login/', LoginView.as_view(), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
     path('patients/', include('patients.urls')),
+    path('password/', OwnPasswordView.as_view(), name='own_password'),
+    path('staff/', include('accounts.urls')),
     path('queues/', include('queues.urls')),
+    path('reports/', include('analytics.urls')),
+    # Public pages, without private information
+    path('screen/', include('notifications.urls')),
+    path('directions/', directions, name='directions'),
     path('admin/', admin.site.urls),
 ]

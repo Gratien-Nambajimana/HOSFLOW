@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Reports" %}{% endblock %}
+{% block content %}
+  <h1>{% translate "Reports" %}</h1>
+  <form class="stack">{{ form.as_div }}<button>{% translate "Show" %}</button></form>
+  {% if report %}
+    <p>{% translate "Patient visits" %}: <strong>{{ report.patients }}</strong></p>
+    {% if report.services %}
+      <table>
+        <thead><tr><th>{% translate "Service" %}</th><th>{% translate "Tickets" %}</th><th>{% translate "Finished" %}</th><th>{% translate "Did not come" %}</th><th>{% translate "Cancelled" %}</th><th>{% translate "Average wait (min)" %}</th><th>{% translate "Average care (min)" %}</th></tr></thead>
+        <tbody>
+          {% for row in report.services %}
+            <tr><td>{{ row.service__name }}</td><td>{{ row.total }}</td><td>{{ row.finished }}</td><td>{{ row.missed }}</td><td>{{ row.cancelled }}</td><td>{{ row.wait|default_if_none:"—" }}</td><td>{{ row.care|default_if_none:"—" }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <h2>{% translate "Tickets given, by hour" %}</h2>
+      <table>
+        <thead><tr><th>{% translate "Hour" %}</th><th>{% translate "Tickets" %}</th></tr></thead>
+        <tbody>{% for row in report.hours %}<tr><td>{{ row.hour }}:00</td><td>{{ row.total }}</td></tr>{% endfor %}</tbody>
+      </table>
+    {% else %}
+      <p>{% translate "No tickets in this period." %}</p>
+    {% endif %}
+  {% endif %}
+{% endblock %}

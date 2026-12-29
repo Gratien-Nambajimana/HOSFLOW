@@ -69,10 +69,14 @@ INSTALLED_APPS = [
     'audit',
     'patients',
     'queues',
+    'navigation',
+    'notifications',
+    'analytics',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # serves CSS when DEBUG is off
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',  # after sessions, before common
     'django.middleware.common.CommonMiddleware',
@@ -124,7 +128,7 @@ else:
 AUTH_USER_MODEL = 'accounts.User'
 
 LOGIN_URL = 'login'
-LOGIN_REDIRECT_URL = 'patients:search'
+LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'login'
 
 AUTHENTICATION_BACKENDS = [
@@ -173,7 +177,7 @@ LANGUAGES = [
     ('fr', 'French'),
 ]
 
-# English until locale/rw contains compiled translations.
+# Used when the browser asks for a language HOSFLOW does not have.
 LANGUAGE_CODE = 'en'
 
 LOCALE_PATHS = [BASE_DIR / 'locale']

@@ -9,7 +9,11 @@
     <h2>{% translate "Today's tickets" %}</h2>
     <ul>
       {% for ticket in tickets %}
-        <li><a href="{% url 'queues:ticket' ticket.pk %}">{{ ticket.reference }}</a> · {{ ticket.service.name }} · {{ ticket.get_status_display }}</li>
+        <li><a href="{% url 'queues:ticket' ticket.pk %}">{{ ticket.reference }}</a> · {{ ticket.service.name }} · {{ ticket.get_status_display }}
+          {% if ticket.status == 'waiting' %}
+            <form method="post" action="{% url 'queues:ticket_cancel' ticket.pk %}" class="inline">{% csrf_token %}<button class="secondary">{% translate "Cancel this ticket" %}</button></form>
+          {% endif %}
+        </li>
       {% endfor %}
     </ul>
   {% endif %}

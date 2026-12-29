@@ -38,6 +38,7 @@ class Ticket(models.Model):
         SERVING = 'serving', _('Being served')
         FINISHED = 'finished', _('Finished')
         MISSED = 'missed', _('Did not come')
+        CANCELLED = 'cancelled', _('Cancelled')
 
     OPEN_STATUSES = [Status.WAITING, Status.CALLED, Status.SERVING]
 
@@ -67,6 +68,21 @@ class Ticket(models.Model):
     status = models.CharField(
         _('status'), max_length=10, choices=Status.choices, default=Status.WAITING
     )
+    # Set only by a nurse or doctor. Software must never decide this.
+    is_urgent = models.BooleanField(_('urgent'), default=False)
+    room = models.ForeignKey(
+        'hospitals.Room',
+        verbose_name=_('room'),
+        on_delete=models.PROTECT,
+        related_name='tickets',
+        null=True,
+        blank=True,
+    )
+    called_at = models.DateTimeField(_('first called at'), null=True, blank=True)
+    # Changes when the patient is called again, so the screen shows it again.
+    announced_at = models.DateTimeField(_('last called at'), null=True, blank=True)
+    started_at = models.DateTimeField(_('started at'), null=True, blank=True)
+    finished_at = models.DateTimeField(_('finished at'), null=True, blank=True)
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         verbose_name=_('issued by'),
@@ -88,6 +104,11 @@ class Ticket(models.Model):
                 fields=['visit', 'service'],
                 condition=Q(status__in=['waiting', 'called', 'serving']),
                 name='one_open_ticket_per_service',
+            ),
+            models.UniqueConstraint(
+                fields=['room', 'date'],
+                condition=Q(status__in=['called', 'serving']),
+                name='one_patient_per_room',
             ),
         ]
 

@@ -245,6 +245,55 @@ class HideTests(PatientTestCase):
         self.assertEqual(Patient.objects.get(is_active=True).number, 2)
 
 
+class LanguageTests(PatientTestCase):
+    def test_pages_work_in_three_languages(self):
+        self.client.force_login(self.receptionist)
+        for language, words in (
+            ('rw', 'Shaka umurwayi'), ('en', 'Find a patient'), ('fr', 'Trouver un patient'),
+        ):
+            with self.subTest(language=language):
+                self.client.post(reverse('set_language'), {'language': language, 'next': SEARCH})
+                self.assertContains(self.client.get(SEARCH), words)
+                self.assertContains(self.client.get(SEARCH), f'<html lang="{language}">')
+                self.assertEqual(self.client.post(CREATE, {}).status_code, 200)
+
+    def test_missing_field_message_in_kinyarwanda(self):
+        self.client.force_login(self.receptionist)
+        response = self.client.post(SEARCH, {}, HTTP_ACCEPT_LANGUAGE='rw')
+        self.assertContains(response, 'ugomba kuzuzwa')
+
+
+class RestoreTests(PatientTestCase):
+    def setUp(self):
+        self.patient = self.register()
+        self.client.force_login(self.receptionist)
+        self.client.post(hide(self.patient.pk), {'reason': 'duplicate'})
+        self.url = reverse('patients:hidden')
+
+    def restore(self, value):
+        return self.client.post(self.url, {'patient': value})
+
+    def test_administrator_restores_without_seeing_names(self):
+        self.client.force_login(self.staff('boss', User.Role.ADMINISTRATOR))
+        page = self.client.get(self.url)
+        self.assertContains(page, 'P-000001')
+        self.assertContains(page, 'Duplicate')
+        self.assertNotContains(page, 'Testfamily')
+        self.assertRedirects(self.restore(self.patient.pk), self.url)
+        self.patient.refresh_from_db()
+        self.assertTrue(self.patient.is_active)
+        self.assertTrue(AuditLog.objects.filter(action='restored').exists())
+        for value in (self.patient.pk, '', 'x', '9' * 30):
+            self.assertEqual(self.restore(value).status_code, 404)
+
+    def test_other_people_cannot(self):
+        self.assertEqual(self.client.get(self.url).status_code, 403)
+        self.client.force_login(
+            self.staff('boss-b', User.Role.ADMINISTRATOR, self.other_hospital))
+        self.assertNotContains(self.client.get(self.url), 'P-000001')
+        self.assertEqual(self.restore(self.patient.pk).status_code, 404)
+
+
 class SearchPageTests(PatientTestCase):
     def setUp(self):
         self.client.force_login(self.receptionist)

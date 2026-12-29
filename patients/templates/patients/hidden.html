@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Hidden records" %}{% endblock %}
+{% block content %}
+  <h1>{% translate "Hidden records" %}</h1>
+  <p>{% translate "Restore a record that was hidden by mistake. Names are not shown here, to protect patients." %}</p>
+  {% if rows %}
+    <table>
+      <thead><tr><th>{% translate "Number" %}</th><th>{% translate "Reason" %}</th><th>{% translate "Hidden by" %}</th><th>{% translate "When" %}</th><th></th></tr></thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td>{{ row.patient.reference }}</td>
+            <td>{{ row.reason }}</td>
+            <td>{{ row.entry.user.get_username }}</td>
+            <td>{{ row.entry.created_at|date:"d/m/Y H:i" }}</td>
+            <td><form method="post">{% csrf_token %}<input type="hidden" name="patient" value="{{ row.patient.pk }}"><button class="secondary">{% translate "Restore" %}</button></form></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>{% translate "No record is hidden." %}</p>
+  {% endif %}
+{% endblock %}

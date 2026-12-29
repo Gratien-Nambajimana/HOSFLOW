@@ -5,7 +5,7 @@ from django.core.exceptions import ValidationError
 from django.core.management import CommandError, call_command
 from django.db import IntegrityError
 from django.db.models import ProtectedError
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from .models import Hospital, Room, Service
@@ -112,3 +112,20 @@ class DefaultServicesTests(TestCase):
     def test_needs_a_hospital(self):
         with self.assertRaises(CommandError):
             self.run_command()
+
+
+class DemoDataTests(TestCase):
+    @override_settings(DEBUG=True)
+    def test_creates_a_working_demo_once(self):
+        output = StringIO()
+        call_command('create_demo_data', stdout=output)
+        User = get_user_model()
+        password = output.getvalue().split('Password for all: ')[1].split()[0]
+        self.assertTrue(User.objects.get(username='demo_nurse').check_password(password))
+        self.assertEqual(Service.objects.get(ticket_letter='A').tickets.count(), 3)
+        with self.assertRaises(CommandError):
+            call_command('create_demo_data', stdout=output)
+
+    def test_refused_on_a_real_server(self):
+        with self.assertRaises(CommandError):
+            call_command('create_demo_data', stdout=StringIO())

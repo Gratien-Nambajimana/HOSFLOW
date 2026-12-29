@@ -6,6 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 from django.views import View
 
+from accounts.permissions import Role, RoleRequiredMixin
 from audit.models import AuditLog
 from audit.services import record
 
@@ -58,6 +59,11 @@ class PatientHideView(PatientAccessMixin, View):
             services.hide_patient(pk, request.user, form.cleaned_data['reason'])
         except Patient.DoesNotExist:
             raise Http404
+        except services.PatientIsWaiting:
+            form.add_error(
+                None, _('This patient is in a queue. Cancel or finish the ticket first.')
+            )
+            return self.show(pk, form)
         messages.success(request, _('The record is now hidden.'))
         return redirect('patients:search')
 
@@ -66,6 +72,42 @@ class PatientHideView(PatientAccessMixin, View):
         return render(
             self.request, 'patients/hide.html', {'patient': patient, 'form': form}
         )
+
+
+class HiddenPatientsView(RoleRequiredMixin, View):
+    """Lets administrators undo a mistake without seeing who the patient is."""
+
+    roles = {Role.ADMINISTRATOR}
+    max_entries = 50
+
+    def get(self, request):
+        hidden = services.hidden_patients_for(request.user).in_bulk()
+        entries = AuditLog.objects.filter(
+            action=AuditLog.Action.HIDDEN,
+            record_type=Patient._meta.label_lower,
+            record_id__in=hidden,
+        ).select_related('user')
+        rows = {}  # newest first, and only the last time each was hidden
+        for entry in entries:
+            rows.setdefault(entry.record_id, {
+                'patient': hidden[entry.record_id],
+                'entry': entry,
+                'reason': dict(Patient.HideReason.choices).get(entry.reason, ''),
+            })
+        return render(
+            request,
+            'patients/hidden.html',
+            {'rows': list(rows.values())[: self.max_entries]},
+        )
+
+    def post(self, request):
+        pk = request.POST.get('patient', '')
+        try:
+            services.restore_patient(int(pk) if pk.isdecimal() else None, request.user)
+        except Patient.DoesNotExist:
+            raise Http404
+        messages.success(request, _('The record is visible again.'))
+        return redirect('patients:hidden')
 
 
 class PatientFormView(PatientAccessMixin, View):

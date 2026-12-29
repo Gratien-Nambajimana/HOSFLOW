@@ -16,6 +16,17 @@ class AuditLog(models.Model):
         UPDATED = 'updated', _('Updated')
         SEARCHED = 'searched', _('Searched')
         HIDDEN = 'hidden', _('Hidden')
+        RESTORED = 'restored', _('Restored')
+        CALLED = 'called', _('Called')
+        STARTED = 'started', _('Started')
+        FINISHED = 'finished', _('Finished')
+        MISSED = 'missed', _('Did not come')
+        CANCELLED = 'cancelled', _('Cancelled')
+        MARKED_URGENT = 'marked_urgent', _('Marked urgent')
+        UNMARKED_URGENT = 'unmarked_urgent', _('Marked not urgent')
+        LOGGED_IN = 'logged_in', _('Logged in')
+        LOGGED_OUT = 'logged_out', _('Logged out')
+        REFUSED = 'refused', _('Access refused')
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,

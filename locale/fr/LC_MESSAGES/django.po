@@ -1,0 +1,949 @@
+# French translations for HOSFLOW.
+msgid ""
+msgstr ""
+"Project-Id-Version: HOSFLOW VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-29 15:25+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 "
+"? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: accounts/admin.py:14 accounts/admin.py:17
+msgid "Hospital role"
+msgstr "Rôle à l’hôpital"
+
+#: accounts/apps.py:7
+msgid "Staff accounts"
+msgstr "Comptes du personnel"
+
+#: accounts/forms.py:27
+msgid "Only nurses and doctors work in a service."
+msgstr "Seuls les infirmiers et les médecins travaillent dans un service."
+
+#: accounts/models.py:11
+msgid "Receptionist"
+msgstr "Réceptionniste"
+
+#: accounts/models.py:12
+msgid "Nurse"
+msgstr "Infirmier"
+
+#: accounts/models.py:13
+msgid "Doctor"
+msgstr "Médecin"
+
+#: accounts/models.py:14
+msgid "Administrator"
+msgstr "Administrateur"
+
+#: accounts/models.py:19 hospitals/models.py:19 hospitals/models.py:35
+#: hospitals/models.py:76 notifications/models.py:10 patients/models.py:48
+#: queues/models.py:47
+msgid "hospital"
+msgstr "hôpital"
+
+#: accounts/models.py:26
+msgid "role"
+msgstr "rôle"
+
+#: accounts/models.py:32 hospitals/models.py:52
+msgid "services"
+msgstr "services"
+
+#: accounts/models.py:35
+msgid "For nurses and doctors: the services they work in."
+msgstr "Pour les infirmiers et les médecins : les services où ils travaillent."
+
+#: accounts/models.py:47
+msgid "Staff members must have a hospital and a role."
+msgstr "Chaque membre du personnel doit avoir un hôpital et un rôle."
+
+#: accounts/views.py:43
+msgid "Change my password"
+msgstr "Changer mon mot de passe"
+
+#: accounts/views.py:47
+msgid "Your password is changed."
+msgstr "Votre mot de passe est changé."
+
+#: accounts/views.py:71
+msgid "Saved."
+msgstr "Enregistré."
+
+#: accounts/views.py:84 accounts/views.py:90 templates/accounts/list.html:6
+msgid "Add a staff member"
+msgstr "Ajouter un membre du personnel"
+
+#: accounts/views.py:133
+#, python-format
+msgid "New password for %(name)s"
+msgstr "Nouveau mot de passe pour %(name)s"
+
+#: analytics/apps.py:7 analytics/templates/analytics/report.html:3
+#: analytics/templates/analytics/report.html:5 templates/base.html:21
+msgid "Reports"
+msgstr "Rapports"
+
+#: analytics/forms.py:8
+msgid "From"
+msgstr "Du"
+
+#: analytics/forms.py:9
+msgid "To"
+msgstr "Au"
+
+#: analytics/forms.py:15
+msgid "The end cannot be before the start."
+msgstr "La fin ne peut pas précéder le début."
+
+#: analytics/forms.py:17
+msgid "Choose at most one year."
+msgstr "Choisissez un an au maximum."
+
+#: analytics/templates/analytics/report.html:6
+msgid "Show"
+msgstr "Afficher"
+
+#: analytics/templates/analytics/report.html:8
+msgid "Patient visits"
+msgstr "Visites de patients"
+
+#: analytics/templates/analytics/report.html:11 queues/forms.py:9
+msgid "Service"
+msgstr "Service"
+
+#: analytics/templates/analytics/report.html:11
+#: analytics/templates/analytics/report.html:20
+msgid "Tickets"
+msgstr "Tickets"
+
+#: analytics/templates/analytics/report.html:11 audit/models.py:22 queues/models.py:39
+#: queues/templates/queues/room.html:25
+msgid "Finished"
+msgstr "Terminé"
+
+#: analytics/templates/analytics/report.html:11 audit/models.py:23 queues/models.py:40
+#: queues/templates/queues/room.html:18 queues/templates/queues/room.html:65
+msgid "Did not come"
+msgstr "Absent"
+
+#: analytics/templates/analytics/report.html:11 audit/models.py:24 queues/models.py:41
+msgid "Cancelled"
+msgstr "Annulé"
+
+#: analytics/templates/analytics/report.html:11
+msgid "Average wait (min)"
+msgstr "Attente moyenne (min)"
+
+#: analytics/templates/analytics/report.html:11
+msgid "Average care (min)"
+msgstr "Durée moyenne des soins (min)"
+
+#: analytics/templates/analytics/report.html:18
+msgid "Tickets given, by hour"
+msgstr "Tickets donnés, par heure"
+
+#: analytics/templates/analytics/report.html:20
+msgid "Hour"
+msgstr "Heure"
+
+#: analytics/templates/analytics/report.html:24
+msgid "No tickets in this period."
+msgstr "Aucun ticket pendant cette période."
+
+#: audit/apps.py:7
+msgid "Audit log"
+msgstr "Journal d’audit"
+
+#: audit/models.py:14
+msgid "Created"
+msgstr "Créé"
+
+#: audit/models.py:15
+msgid "Viewed"
+msgstr "Consulté"
+
+#: audit/models.py:16
+msgid "Updated"
+msgstr "Modifié"
+
+#: audit/models.py:17
+msgid "Searched"
+msgstr "Recherché"
+
+#: audit/models.py:18
+msgid "Hidden"
+msgstr "Masqué"
+
+#: audit/models.py:19
+msgid "Restored"
+msgstr "Restauré"
+
+#: audit/models.py:20 queues/models.py:37
+msgid "Called"
+msgstr "Appelé"
+
+#: audit/models.py:21
+msgid "Started"
+msgstr "Commencé"
+
+#: audit/models.py:25
+msgid "Marked urgent"
+msgstr "Marqué urgent"
+
+#: audit/models.py:26
+msgid "Marked not urgent"
+msgstr "Marqué non urgent"
+
+#: audit/models.py:27
+msgid "Logged in"
+msgstr "Connecté"
+
+#: audit/models.py:28
+msgid "Logged out"
+msgstr "Déconnecté"
+
+#: audit/models.py:29
+msgid "Access refused"
+msgstr "Accès refusé"
+
+#: audit/models.py:33
+msgid "staff member"
+msgstr "membre du personnel"
+
+#: audit/models.py:37
+msgid "action"
+msgstr "action"
+
+#: audit/models.py:38
+msgid "record type"
+msgstr "type d’enregistrement"
+
+#: audit/models.py:40
+msgid "record ID"
+msgstr "identifiant"
+
+#: audit/models.py:41
+msgid "changed fields"
+msgstr "champs modifiés"
+
+#: audit/models.py:43
+msgid "reason"
+msgstr "raison"
+
+#: audit/models.py:44
+msgid "time"
+msgstr "heure"
+
+#: audit/models.py:47
+msgid "audit entry"
+msgstr "entrée d’audit"
+
+#: audit/models.py:48
+msgid "audit entries"
+msgstr "entrées d’audit"
+
+#: hospitals/apps.py:7
+msgid "Hospitals"
+msgstr "Hôpitaux"
+
+#: hospitals/models.py:15 hospitals/models.py:39 hospitals/models.py:87
+msgid "name"
+msgstr "nom"
+
+#: hospitals/models.py:16
+msgid "created at"
+msgstr "créé le"
+
+#: hospitals/models.py:20
+msgid "hospitals"
+msgstr "hôpitaux"
+
+#: hospitals/models.py:40
+msgid "name in Kinyarwanda"
+msgstr "nom en kinyarwanda"
+
+#: hospitals/models.py:41
+msgid "name in French"
+msgstr "nom en français"
+
+#: hospitals/models.py:43
+msgid "ticket letter"
+msgstr "lettre du ticket"
+
+#: hospitals/models.py:45
+msgid "Use one capital letter, A to Z."
+msgstr "Utilisez une seule lettre majuscule, de A à Z."
+
+#: hospitals/models.py:46
+msgid "Tickets for this service start with this letter, such as A-042."
+msgstr "Les tickets de ce service commencent par cette lettre, par exemple A-042."
+
+#: hospitals/models.py:48 hospitals/models.py:94 notifications/models.py:21
+#: patients/models.py:88
+msgid "active"
+msgstr "actif"
+
+#: hospitals/models.py:51 hospitals/models.py:82 navigation/models.py:14
+#: queues/models.py:59
+msgid "service"
+msgstr "service"
+
+#: hospitals/models.py:90
+msgid ""
+"Everyone in the waiting room sees this. Use a neutral name such as \"Room 3\", never "
+"the name of an illness."
+msgstr ""
+"Toute la salle d’attente voit ce nom. Utilisez un nom neutre comme « Salle 3 », "
+"jamais le nom d’une maladie."
+
+#: hospitals/models.py:97 queues/models.py:75
+msgid "room"
+msgstr "salle"
+
+#: hospitals/models.py:98
+msgid "rooms"
+msgstr "salles"
+
+#: hospitals/models.py:116
+msgid "Choose a service of the same hospital."
+msgstr "Choisissez un service du même hôpital."
+
+#: navigation/apps.py:7
+msgid "Directions"
+msgstr "Itinéraires"
+
+#: navigation/models.py:19
+msgid "place"
+msgstr "lieu"
+
+#: navigation/models.py:19
+msgid "Short, such as \"Building B, floor 1\"."
+msgstr "Court, par exemple « Bâtiment B, étage 1 »."
+
+#: navigation/models.py:22
+msgid "steps"
+msgstr "étapes"
+
+#: navigation/models.py:22
+msgid "From the main entrance. Write one step on each line."
+msgstr "Depuis l’entrée principale. Écrivez une étape par ligne."
+
+#: navigation/models.py:24
+msgid "steps in Kinyarwanda"
+msgstr "étapes en kinyarwanda"
+
+#: navigation/models.py:25
+msgid "steps in French"
+msgstr "étapes en français"
+
+#: navigation/models.py:28 navigation/models.py:29
+msgid "directions"
+msgstr "itinéraires"
+
+#: navigation/templates/navigation/directions.html:3
+#: navigation/templates/navigation/directions.html:5
+msgid "Find your way"
+msgstr "Trouver votre chemin"
+
+#: navigation/templates/navigation/directions.html:6
+msgid "Start at the main entrance."
+msgstr "Partez de l’entrée principale."
+
+#: navigation/templates/navigation/directions.html:14
+msgid "No directions yet. Please ask at reception."
+msgstr "Pas encore d’itinéraire. Demandez à la réception."
+
+#: notifications/apps.py:7
+msgid "Waiting-room screen"
+msgstr "Écran de la salle d’attente"
+
+#: notifications/models.py:15
+msgid "text"
+msgstr "texte"
+
+#: notifications/models.py:17
+msgid "Everyone can read this. Never write about a patient."
+msgstr "Tout le monde peut lire ce texte. N’écrivez jamais sur un patient."
+
+#: notifications/models.py:19
+msgid "text in Kinyarwanda"
+msgstr "texte en kinyarwanda"
+
+#: notifications/models.py:20
+msgid "text in French"
+msgstr "texte en français"
+
+#: notifications/models.py:24
+msgid "announcement"
+msgstr "annonce"
+
+#: notifications/models.py:25
+msgid "announcements"
+msgstr "annonces"
+
+#: patients/apps.py:7 templates/base.html:15
+msgid "Patients"
+msgstr "Patients"
+
+#: patients/forms.py:12 patients/templates/patients/detail.html:13
+msgid "Phone number"
+msgstr "Numéro de téléphone"
+
+#: patients/forms.py:50
+msgid "Enter a valid phone number, for example 0788 123 456."
+msgstr "Entrez un numéro valide, par exemple 0788 123 456."
+
+#: patients/forms.py:57 patients/templates/patients/hidden.html:9
+msgid "Reason"
+msgstr "Raison"
+
+#: patients/forms.py:58
+msgid "Choose a reason"
+msgstr "Choisissez une raison"
+
+#: patients/forms.py:64
+msgid "Name, phone number or patient number"
+msgstr "Nom, téléphone ou numéro du patient"
+
+#: patients/models.py:20
+msgid "Use only letters, spaces, hyphens, dots and apostrophes."
+msgstr "Utilisez seulement des lettres, espaces, traits d’union, points et apostrophes."
+
+#: patients/models.py:34
+msgid "Female"
+msgstr "Féminin"
+
+#: patients/models.py:35
+msgid "Male"
+msgstr "Masculin"
+
+#: patients/models.py:43
+msgid "Duplicate of another record"
+msgstr "Double d’un autre dossier"
+
+#: patients/models.py:44
+msgid "Registered by mistake"
+msgstr "Enregistré par erreur"
+
+#: patients/models.py:53
+msgid "patient number"
+msgstr "numéro du patient"
+
+#: patients/models.py:56
+msgid "family name"
+msgstr "nom de famille"
+
+#: patients/models.py:59
+msgid "given name"
+msgstr "prénom"
+
+#: patients/models.py:65
+msgid "identity unknown"
+msgstr "identité inconnue"
+
+#: patients/models.py:67
+msgid "For example, an unconscious patient. Names can be added later."
+msgstr "Par exemple, un patient inconscient. Les noms peuvent être ajoutés plus tard."
+
+#: patients/models.py:69
+msgid "date of birth"
+msgstr "date de naissance"
+
+#: patients/models.py:71
+msgid "date of birth is estimated"
+msgstr "date de naissance estimée"
+
+#: patients/models.py:73
+msgid "sex"
+msgstr "sexe"
+
+#: patients/models.py:75
+msgid "phone number"
+msgstr "numéro de téléphone"
+
+#: patients/models.py:82
+msgid "preferred language"
+msgstr "langue préférée"
+
+#: patients/models.py:91
+msgid "registered by"
+msgstr "enregistré par"
+
+#: patients/models.py:96
+msgid "registered at"
+msgstr "enregistré le"
+
+#: patients/models.py:103 queues/models.py:12
+msgid "patient"
+msgstr "patient"
+
+#: patients/models.py:104
+msgid "patients"
+msgstr "patients"
+
+#: patients/models.py:115
+msgid "Enter both names, or mark the identity as unknown."
+msgstr "Entrez les deux noms, ou indiquez que l’identité est inconnue."
+
+#: patients/models.py:143
+msgid "Both names are filled in, so untick \"identity unknown\"."
+msgstr "Les deux noms sont remplis : décochez « identité inconnue »."
+
+#: patients/models.py:149
+msgid "The date of birth cannot be in the future."
+msgstr "La date de naissance ne peut pas être dans le futur."
+
+#: patients/models.py:151
+msgid "Check the year of birth."
+msgstr "Vérifiez l’année de naissance."
+
+#: patients/models.py:153
+msgid "Enter the estimated date of birth."
+msgstr "Entrez la date de naissance estimée."
+
+#: patients/templates/patients/_table.html:5 patients/templates/patients/hidden.html:9
+msgid "Number"
+msgstr "Numéro"
+
+#: patients/templates/patients/_table.html:6 patients/templates/patients/detail.html:7
+#: queues/templates/queues/room.html:41 templates/accounts/list.html:8
+msgid "Name"
+msgstr "Nom"
+
+#: patients/templates/patients/_table.html:7 patients/templates/patients/detail.html:9
+msgid "Date of birth"
+msgstr "Date de naissance"
+
+#: patients/templates/patients/_table.html:8 patients/templates/patients/detail.html:11
+msgid "Sex"
+msgstr "Sexe"
+
+#: patients/templates/patients/_table.html:15 patients/templates/patients/detail.html:8
+#: queues/templates/queues/_name.html:1 queues/templates/queues/ticket_form.html:6
+msgid "Identity unknown"
+msgstr "Identité inconnue"
+
+#: patients/templates/patients/_table.html:16 patients/templates/patients/detail.html:10
+msgid "estimated"
+msgstr "estimée"
+
+#: patients/templates/patients/detail.html:15
+msgid "Preferred language"
+msgstr "Langue préférée"
+
+#: patients/templates/patients/detail.html:18 queues/templates/queues/ticket_form.html:3
+#: queues/templates/queues/ticket_form.html:5
+msgid "Give a ticket"
+msgstr "Donner un ticket"
+
+#: patients/templates/patients/detail.html:19 templates/accounts/list.html:16
+msgid "Edit"
+msgstr "Modifier"
+
+#: patients/templates/patients/detail.html:20 patients/templates/patients/hide.html:10
+msgid "Hide this record"
+msgstr "Masquer ce dossier"
+
+#: patients/templates/patients/form.html:3 patients/templates/patients/form.html:5
+msgid "Register a patient"
+msgstr "Enregistrer un patient"
+
+#: patients/templates/patients/form.html:5
+msgid "Edit patient"
+msgstr "Modifier le patient"
+
+#: patients/templates/patients/form.html:15
+msgid "Not saved: this patient was just changed"
+msgstr "Non enregistré : ce patient vient d’être modifié"
+
+#: patients/templates/patients/form.html:16
+msgid ""
+"Someone else edited this patient while your form was open. Open the latest version "
+"and make your change again."
+msgstr ""
+"Quelqu’un a modifié ce patient pendant que votre formulaire était ouvert. Ouvrez la "
+"dernière version et refaites votre modification."
+
+#: patients/templates/patients/form.html:17
+msgid "Open the latest version"
+msgstr "Ouvrir la dernière version"
+
+#: patients/templates/patients/form.html:22
+msgid "Is this the same person?"
+msgstr "Est-ce la même personne ?"
+
+#: patients/templates/patients/form.html:23
+msgid ""
+"Similar patients are already registered. If one of them is this person, open that "
+"record instead of saving."
+msgstr ""
+"Des patients similaires sont déjà enregistrés. Si l’un d’eux est cette personne, "
+"ouvrez ce dossier au lieu d’enregistrer."
+
+#: patients/templates/patients/form.html:29
+msgid "This is a different person: save"
+msgstr "C’est une autre personne : enregistrer"
+
+#: patients/templates/patients/form.html:29 templates/accounts/form.html:9
+msgid "Save"
+msgstr "Enregistrer"
+
+#: patients/templates/patients/form.html:30 patients/templates/patients/hide.html:11
+#: queues/templates/queues/ticket_form.html:26 templates/accounts/form.html:10
+msgid "Cancel"
+msgstr "Annuler"
+
+#: patients/templates/patients/hidden.html:3 patients/templates/patients/hidden.html:5
+#: templates/base.html:23
+msgid "Hidden records"
+msgstr "Dossiers masqués"
+
+#: patients/templates/patients/hidden.html:6
+msgid ""
+"Restore a record that was hidden by mistake. Names are not shown here, to protect "
+"patients."
+msgstr ""
+"Restaurez un dossier masqué par erreur. Les noms ne sont pas affichés ici, pour "
+"protéger les patients."
+
+#: patients/templates/patients/hidden.html:9
+msgid "Hidden by"
+msgstr "Masqué par"
+
+#: patients/templates/patients/hidden.html:9
+msgid "When"
+msgstr "Quand"
+
+#: patients/templates/patients/hidden.html:17
+msgid "Restore"
+msgstr "Restaurer"
+
+#: patients/templates/patients/hidden.html:23
+msgid "No record is hidden."
+msgstr "Aucun dossier n’est masqué."
+
+#: patients/templates/patients/hide.html:5
+msgid "Hide patient"
+msgstr "Masquer le patient"
+
+#: patients/templates/patients/hide.html:6
+msgid ""
+"The record will no longer appear in searches. It is not deleted, and your name and "
+"the reason are logged."
+msgstr ""
+"Le dossier n’apparaîtra plus dans les recherches. Il n’est pas supprimé ; votre nom "
+"et la raison sont enregistrés."
+
+#: patients/templates/patients/search.html:3 patients/templates/patients/search.html:5
+msgid "Find a patient"
+msgstr "Trouver un patient"
+
+#: patients/templates/patients/search.html:9
+msgid "Search"
+msgstr "Rechercher"
+
+#: patients/templates/patients/search.html:15
+msgid "More patients match. Type more to narrow the search."
+msgstr "D’autres patients correspondent. Précisez la recherche."
+
+#: patients/templates/patients/search.html:17
+msgid "No patient found."
+msgstr "Aucun patient trouvé."
+
+#: patients/templates/patients/search.html:19
+msgid "Register a new patient"
+msgstr "Enregistrer un nouveau patient"
+
+#: patients/templates/patients/search.html:21
+msgid "Search first. If the patient is not found, you can register them."
+msgstr "Cherchez d’abord. Si le patient est introuvable, vous pourrez l’enregistrer."
+
+#: patients/views.py:64
+msgid "This patient is in a queue. Cancel or finish the ticket first."
+msgstr "Ce patient est dans une file. Annulez ou terminez d’abord le ticket."
+
+#: patients/views.py:67
+msgid "The record is now hidden."
+msgstr "Le dossier est maintenant masqué."
+
+#: patients/views.py:109
+msgid "The record is visible again."
+msgstr "Le dossier est de nouveau visible."
+
+#: patients/views.py:141
+msgid "Patient saved."
+msgstr "Patient enregistré."
+
+#: queues/apps.py:7
+msgid "Queues"
+msgstr "Files d’attente"
+
+#: queues/forms.py:19
+msgid "Then send the patient to"
+msgstr "Envoyer ensuite le patient vers"
+
+#: queues/forms.py:22
+msgid "Nowhere else"
+msgstr "Nulle part ailleurs"
+
+#: queues/models.py:16 queues/models.py:63
+msgid "date"
+msgstr "date"
+
+#: queues/models.py:19 queues/models.py:53
+msgid "visit"
+msgstr "visite"
+
+#: queues/models.py:20
+msgid "visits"
+msgstr "visites"
+
+#: queues/models.py:36 queues/templates/queues/room.html:37
+msgid "Waiting"
+msgstr "En attente"
+
+#: queues/models.py:38
+msgid "Being served"
+msgstr "En cours"
+
+#: queues/models.py:66
+msgid "letter"
+msgstr "lettre"
+
+#: queues/models.py:67
+msgid "number"
+msgstr "numéro"
+
+#: queues/models.py:69
+msgid "status"
+msgstr "statut"
+
+#: queues/models.py:72
+msgid "urgent"
+msgstr "urgent"
+
+#: queues/models.py:81
+msgid "first called at"
+msgstr "premier appel à"
+
+#: queues/models.py:83
+msgid "last called at"
+msgstr "dernier appel à"
+
+#: queues/models.py:84
+msgid "started at"
+msgstr "commencé à"
+
+#: queues/models.py:85
+msgid "finished at"
+msgstr "terminé à"
+
+#: queues/models.py:88
+msgid "issued by"
+msgstr "donné par"
+
+#: queues/models.py:92
+msgid "issued at"
+msgstr "donné le"
+
+#: queues/models.py:95
+msgid "ticket"
+msgstr "ticket"
+
+#: queues/models.py:96
+msgid "tickets"
+msgstr "tickets"
+
+#: queues/services.py:108
+msgid "Someone else has just changed this ticket."
+msgstr "Quelqu’un d’autre vient de modifier ce ticket."
+
+#: queues/services.py:122
+msgid "Finish with the current patient first."
+msgstr "Terminez d’abord avec le patient actuel."
+
+#: queues/services.py:140 queues/templates/queues/room.html:61
+msgid "Nobody is waiting."
+msgstr "Personne n’attend."
+
+#: queues/services.py:151
+msgid "This patient already has a newer ticket."
+msgstr "Ce patient a déjà un ticket plus récent."
+
+#: queues/templates/queues/room.html:6
+msgid "Change room"
+msgstr "Changer de salle"
+
+#: queues/templates/queues/room.html:6
+msgid "Refresh"
+msgstr "Actualiser"
+
+#: queues/templates/queues/room.html:12
+msgid "Speaks"
+msgstr "Parle"
+
+#: queues/templates/queues/room.html:16
+msgid "Start"
+msgstr "Commencer"
+
+#: queues/templates/queues/room.html:17
+msgid "Call again"
+msgstr "Rappeler"
+
+#: queues/templates/queues/room.html:29
+msgid "No patient in this room."
+msgstr "Aucun patient dans cette salle."
+
+#: queues/templates/queues/room.html:32
+msgid "Call next"
+msgstr "Appeler le suivant"
+
+#: queues/templates/queues/room.html:39
+msgid "Only you decide what is urgent. HOSFLOW never does."
+msgstr "Vous seul décidez de ce qui est urgent. HOSFLOW ne le fait jamais."
+
+#: queues/templates/queues/room.html:41
+msgid "Ticket"
+msgstr "Ticket"
+
+#: queues/templates/queues/room.html:41
+msgid "Since"
+msgstr "Depuis"
+
+#: queues/templates/queues/room.html:41
+msgid "Urgency"
+msgstr "Urgence"
+
+#: queues/templates/queues/room.html:50
+msgid "Urgent"
+msgstr "Urgent"
+
+#: queues/templates/queues/room.html:51
+msgid "Not urgent"
+msgstr "Pas urgent"
+
+#: queues/templates/queues/room.html:53
+msgid "Mark urgent"
+msgstr "Marquer urgent"
+
+#: queues/templates/queues/room.html:72
+msgid "Call now"
+msgstr "Appeler maintenant"
+
+#: queues/templates/queues/room_choose.html:3 queues/templates/queues/room_choose.html:5
+msgid "Choose your room"
+msgstr "Choisissez votre salle"
+
+#: queues/templates/queues/room_choose.html:14
+msgid ""
+"You have no room yet. Ask your administrator to assign you to a service that has a "
+"room."
+msgstr ""
+"Vous n’avez pas encore de salle. Demandez à votre administrateur de vous affecter à "
+"un service qui a une salle."
+
+#: queues/templates/queues/ticket.html:20
+msgid "Print"
+msgstr "Imprimer"
+
+#: queues/templates/queues/ticket.html:21
+msgid "Next patient"
+msgstr "Patient suivant"
+
+#: queues/templates/queues/ticket_form.html:9
+msgid "Today's tickets"
+msgstr "Tickets du jour"
+
+#: queues/templates/queues/ticket_form.html:14
+msgid "Cancel this ticket"
+msgstr "Annuler ce ticket"
+
+#: queues/templates/queues/ticket_form.html:25
+msgid "Give ticket"
+msgstr "Donner le ticket"
+
+#: queues/templates/queues/ticket_form.html:29
+msgid "No service is open. Ask the person who manages HOSFLOW to add one."
+msgstr "Aucun service n’est ouvert. Demandez au responsable de HOSFLOW d’en ajouter un."
+
+#: queues/views.py:41
+msgid "This patient already has a ticket for this service."
+msgstr "Ce patient a déjà un ticket pour ce service."
+
+#: queues/views.py:98
+msgid "The ticket is cancelled."
+msgstr "Le ticket est annulé."
+
+#: queues/views.py:196
+msgid "Choose a service from the list."
+msgstr "Choisissez un service dans la liste."
+
+#: templates/403.html:3 templates/403.html:5
+msgid "No access"
+msgstr "Accès refusé"
+
+#: templates/403.html:6
+msgid "Your account does not have permission to open this page."
+msgstr "Votre compte n’a pas l’autorisation d’ouvrir cette page."
+
+#: templates/accounts/list.html:3 templates/accounts/list.html:5 templates/base.html:22
+msgid "Staff"
+msgstr "Personnel"
+
+#: templates/accounts/list.html:8
+msgid "Username"
+msgstr "Nom d’utilisateur"
+
+#: templates/accounts/list.html:8
+msgid "Role"
+msgstr "Rôle"
+
+#: templates/accounts/list.html:8
+msgid "Services"
+msgstr "Services"
+
+#: templates/accounts/list.html:12
+msgid "inactive"
+msgstr "inactif"
+
+#: templates/accounts/list.html:16
+msgid "New password"
+msgstr "Nouveau mot de passe"
+
+#: templates/base.html:18
+msgid "My room"
+msgstr "Ma salle"
+
+#: templates/base.html:25
+msgid "Password"
+msgstr "Mot de passe"
+
+#: templates/base.html:28
+msgid "Log out"
+msgstr "Se déconnecter"
+
+#: templates/locked_out.html:3 templates/locked_out.html:5
+msgid "Login paused"
+msgstr "Connexion suspendue"
+
+#: templates/locked_out.html:6
+msgid ""
+"Too many wrong passwords were entered on this computer. Wait 15 minutes, then try "
+"again."
+msgstr ""
+"Trop de mots de passe erronés ont été saisis sur cet ordinateur. Attendez 15 minutes,"
+" puis réessayez."
+
+#: templates/registration/login.html:3 templates/registration/login.html:5
+#: templates/registration/login.html:10
+msgid "Log in"
+msgstr "Se connecter"
+

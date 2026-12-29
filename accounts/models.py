@@ -26,6 +26,15 @@ class User(AbstractUser):
         _('role'), max_length=20, choices=Role.choices, blank=True
     )
 
+    # Nurses and doctors see only the patients waiting for these services.
+    services = models.ManyToManyField(
+        'hospitals.Service',
+        verbose_name=_('services'),
+        related_name='staff',
+        blank=True,
+        help_text=_('For nurses and doctors: the services they work in.'),
+    )
+
     class Meta(AbstractUser.Meta):
         constraints = [
             # Superusers are technical accounts that set up the system, so

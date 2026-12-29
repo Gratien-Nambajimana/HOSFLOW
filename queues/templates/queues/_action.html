@@ -1,0 +1,5 @@
+<form method="post" action="{% url 'queues:room_action' action %}">
+  {% csrf_token %}
+  <input type="hidden" name="ticket" value="{{ ticket.pk }}">
+  <button class="{{ style }}">{{ label }}</button>
+</form>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Staff" %}{% endblock %}
+{% block content %}
+  <h1>{% translate "Staff" %}</h1>
+  <p><a class="button" href="{% url 'accounts:create' %}">{% translate "Add a staff member" %}</a></p>
+  <table>
+    <thead><tr><th>{% translate "Username" %}</th><th>{% translate "Name" %}</th><th>{% translate "Role" %}</th><th>{% translate "Services" %}</th><th></th></tr></thead>
+    <tbody>
+      {% for member in staff %}
+        <tr>
+          <td>{{ member.username }}{% if not member.is_active %} ({% translate "inactive" %}){% endif %}</td>
+          <td>{{ member.get_full_name }}</td>
+          <td>{{ member.get_role_display }}</td>
+          <td>{% for service in member.services.all %}{{ service.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+          <td>{% if member != user %}<a href="{% url 'accounts:edit' member.pk %}">{% translate "Edit" %}</a> · <a href="{% url 'accounts:password' member.pk %}">{% translate "New password" %}</a>{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

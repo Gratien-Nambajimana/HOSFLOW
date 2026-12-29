@@ -7,6 +7,7 @@ import re
 
 from django.db import transaction
 from django.db.models import Max, Q
+from django.utils import timezone
 
 from audit.models import AuditLog
 from audit.services import record
@@ -29,6 +30,10 @@ class PossibleDuplicates(Exception):
     def __init__(self, patients):
         super().__init__('Possible duplicate patients')
         self.patients = patients
+
+
+class PatientIsWaiting(Exception):
+    """The patient still has an open ticket today."""
 
 
 class EditConflict(Exception):
@@ -138,14 +143,20 @@ def update_patient(patient, user, changed_fields, version, reviewed=()):
     `version` is the patient's version when the form was opened.
     """
     lock_hospital(user.hospital_id)
-    current = Patient.objects.values_list('version', flat=True).get(pk=patient.pk)
-    if str(version) != str(current):
+    before = Patient.objects.get(pk=patient.pk)
+    if str(version) != str(before.version):
         raise EditConflict
+    # Typing the same phone number in another way is not a change.
+    changed_fields = [
+        name for name in changed_fields if getattr(before, name) != getattr(patient, name)
+    ]
     if not changed_fields:
         return patient
     if IDENTITY_FIELDS & set(changed_fields):
-        _check_duplicates(patient, reviewed)
-    patient.version = current + 1
+        # Warn only about people who were not already similar before this edit.
+        known = [str(p.pk) for p in find_possible_duplicates(before)]
+        _check_duplicates(patient, [*reviewed, *known])
+    patient.version = before.version + 1
     patient.save(update_fields=[*changed_fields, 'version'])
     record(user, AuditLog.Action.UPDATED, Patient, patient.pk, changed_fields)
     return patient
@@ -159,7 +170,26 @@ def hide_patient(pk, user, reason):
     """
     lock_hospital(user.hospital_id)
     patient = patients_for(user).get(pk=pk)
+    if patient.visits.filter(
+        date=timezone.localdate(), tickets__status__in=['waiting', 'called', 'serving']
+    ).exists():
+        raise PatientIsWaiting
     patient.is_active = False
     patient.version += 1  # an edit form that is still open must not save
     patient.save(update_fields=['is_active', 'version'])
     record(user, AuditLog.Action.HIDDEN, Patient, patient.pk, reason=reason)
+
+
+def hidden_patients_for(user):
+    return Patient.objects.filter(hospital_id=user.hospital_id, is_active=False)
+
+
+@transaction.atomic
+def restore_patient(pk, user):
+    """Undo hide_patient."""
+    lock_hospital(user.hospital_id)
+    patient = hidden_patients_for(user).get(pk=pk)
+    patient.is_active = True
+    patient.version += 1
+    patient.save(update_fields=['is_active', 'version'])
+    record(user, AuditLog.Action.RESTORED, Patient, patient.pk)

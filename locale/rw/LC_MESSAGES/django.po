@@ -1,0 +1,981 @@
+# Kinyarwanda translations for HOSFLOW.
+# DRAFT: must be checked by a Kinyarwanda speaker before use in a hospital.
+msgid ""
+msgstr ""
+"Project-Id-Version: HOSFLOW VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-29 15:25+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: rw\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: accounts/admin.py:14 accounts/admin.py:17
+msgid "Hospital role"
+msgstr ""
+
+#: accounts/apps.py:7
+msgid "Staff accounts"
+msgstr ""
+
+#: accounts/forms.py:27
+msgid "Only nurses and doctors work in a service."
+msgstr "Abaforomo n'abaganga gusa ni bo bakora muri serivisi."
+
+#: accounts/models.py:11
+msgid "Receptionist"
+msgstr "Uwakira abantu"
+
+#: accounts/models.py:12
+msgid "Nurse"
+msgstr "Umuforomo"
+
+#: accounts/models.py:13
+msgid "Doctor"
+msgstr "Umuganga"
+
+#: accounts/models.py:14
+msgid "Administrator"
+msgstr "Umuyobozi"
+
+#: accounts/models.py:19 hospitals/models.py:19 hospitals/models.py:35
+#: hospitals/models.py:76 notifications/models.py:10 patients/models.py:48
+#: queues/models.py:47
+msgid "hospital"
+msgstr "ibitaro"
+
+#: accounts/models.py:26
+msgid "role"
+msgstr "inshingano"
+
+#: accounts/models.py:32 hospitals/models.py:52
+msgid "services"
+msgstr "serivisi"
+
+#: accounts/models.py:35
+msgid "For nurses and doctors: the services they work in."
+msgstr "Ku baforomo n'abaganga: serivisi bakoramo."
+
+#: accounts/models.py:47
+msgid "Staff members must have a hospital and a role."
+msgstr "Umukozi agomba kugira ibitaro n'inshingano."
+
+#: accounts/views.py:43
+msgid "Change my password"
+msgstr "Hindura ijambobanga ryanjye"
+
+#: accounts/views.py:47
+msgid "Your password is changed."
+msgstr "Ijambobanga ryawe ryahinduwe."
+
+#: accounts/views.py:71
+msgid "Saved."
+msgstr "Byabitswe."
+
+#: accounts/views.py:84 accounts/views.py:90 templates/accounts/list.html:6
+msgid "Add a staff member"
+msgstr "Ongeramo umukozi"
+
+#: accounts/views.py:133
+#, python-format
+msgid "New password for %(name)s"
+msgstr "Ijambobanga rishya rya %(name)s"
+
+#: analytics/apps.py:7 analytics/templates/analytics/report.html:3
+#: analytics/templates/analytics/report.html:5 templates/base.html:21
+msgid "Reports"
+msgstr "Raporo"
+
+#: analytics/forms.py:8
+msgid "From"
+msgstr "Kuva"
+
+#: analytics/forms.py:9
+msgid "To"
+msgstr "Kugeza"
+
+#: analytics/forms.py:15
+msgid "The end cannot be before the start."
+msgstr "Itariki yo gusoza ntishobora kubanziriza iyo gutangira."
+
+#: analytics/forms.py:17
+msgid "Choose at most one year."
+msgstr "Hitamo igihe kitarenze umwaka umwe."
+
+#: analytics/templates/analytics/report.html:6
+msgid "Show"
+msgstr "Erekana"
+
+#: analytics/templates/analytics/report.html:8
+msgid "Patient visits"
+msgstr "Abarwayi baje"
+
+#: analytics/templates/analytics/report.html:11 queues/forms.py:9
+msgid "Service"
+msgstr "Serivisi"
+
+#: analytics/templates/analytics/report.html:11
+#: analytics/templates/analytics/report.html:20
+msgid "Tickets"
+msgstr "Amatike"
+
+#: analytics/templates/analytics/report.html:11 audit/models.py:22 queues/models.py:39
+#: queues/templates/queues/room.html:25
+msgid "Finished"
+msgstr "Byarangiye"
+
+#: analytics/templates/analytics/report.html:11 audit/models.py:23 queues/models.py:40
+#: queues/templates/queues/room.html:18 queues/templates/queues/room.html:65
+msgid "Did not come"
+msgstr "Ntiyaje"
+
+#: analytics/templates/analytics/report.html:11 audit/models.py:24 queues/models.py:41
+msgid "Cancelled"
+msgstr "Byahagaritswe"
+
+#: analytics/templates/analytics/report.html:11
+msgid "Average wait (min)"
+msgstr "Impuzandengo yo gutegereza (iminota)"
+
+#: analytics/templates/analytics/report.html:11
+msgid "Average care (min)"
+msgstr "Impuzandengo yo kwakirwa (iminota)"
+
+#: analytics/templates/analytics/report.html:18
+msgid "Tickets given, by hour"
+msgstr "Amatike yatanzwe, ku isaha"
+
+#: analytics/templates/analytics/report.html:20
+msgid "Hour"
+msgstr "Isaha"
+
+#: analytics/templates/analytics/report.html:24
+msgid "No tickets in this period."
+msgstr "Nta tike yatanzwe muri iki gihe."
+
+#: audit/apps.py:7
+msgid "Audit log"
+msgstr ""
+
+#: audit/models.py:14
+msgid "Created"
+msgstr ""
+
+#: audit/models.py:15
+msgid "Viewed"
+msgstr ""
+
+#: audit/models.py:16
+msgid "Updated"
+msgstr ""
+
+#: audit/models.py:17
+msgid "Searched"
+msgstr ""
+
+#: audit/models.py:18
+msgid "Hidden"
+msgstr ""
+
+#: audit/models.py:19
+msgid "Restored"
+msgstr ""
+
+#: audit/models.py:20 queues/models.py:37
+msgid "Called"
+msgstr "Yahamagawe"
+
+#: audit/models.py:21
+msgid "Started"
+msgstr ""
+
+#: audit/models.py:25
+msgid "Marked urgent"
+msgstr ""
+
+#: audit/models.py:26
+msgid "Marked not urgent"
+msgstr ""
+
+#: audit/models.py:27
+msgid "Logged in"
+msgstr ""
+
+#: audit/models.py:28
+msgid "Logged out"
+msgstr ""
+
+#: audit/models.py:29
+msgid "Access refused"
+msgstr ""
+
+#: audit/models.py:33
+msgid "staff member"
+msgstr ""
+
+#: audit/models.py:37
+msgid "action"
+msgstr ""
+
+#: audit/models.py:38
+msgid "record type"
+msgstr ""
+
+#: audit/models.py:40
+msgid "record ID"
+msgstr ""
+
+#: audit/models.py:41
+msgid "changed fields"
+msgstr ""
+
+#: audit/models.py:43
+msgid "reason"
+msgstr ""
+
+#: audit/models.py:44
+msgid "time"
+msgstr ""
+
+#: audit/models.py:47
+msgid "audit entry"
+msgstr ""
+
+#: audit/models.py:48
+msgid "audit entries"
+msgstr ""
+
+#: hospitals/apps.py:7
+msgid "Hospitals"
+msgstr ""
+
+#: hospitals/models.py:15 hospitals/models.py:39 hospitals/models.py:87
+msgid "name"
+msgstr ""
+
+#: hospitals/models.py:16
+msgid "created at"
+msgstr ""
+
+#: hospitals/models.py:20
+msgid "hospitals"
+msgstr ""
+
+#: hospitals/models.py:40
+msgid "name in Kinyarwanda"
+msgstr ""
+
+#: hospitals/models.py:41
+msgid "name in French"
+msgstr ""
+
+#: hospitals/models.py:43
+msgid "ticket letter"
+msgstr ""
+
+#: hospitals/models.py:45
+msgid "Use one capital letter, A to Z."
+msgstr ""
+
+#: hospitals/models.py:46
+msgid "Tickets for this service start with this letter, such as A-042."
+msgstr ""
+
+#: hospitals/models.py:48 hospitals/models.py:94 notifications/models.py:21
+#: patients/models.py:88
+msgid "active"
+msgstr "birakora"
+
+#: hospitals/models.py:51 hospitals/models.py:82 navigation/models.py:14
+#: queues/models.py:59
+msgid "service"
+msgstr ""
+
+#: hospitals/models.py:90
+msgid ""
+"Everyone in the waiting room sees this. Use a neutral name such as \"Room 3\", never "
+"the name of an illness."
+msgstr ""
+
+#: hospitals/models.py:97 queues/models.py:75
+msgid "room"
+msgstr ""
+
+#: hospitals/models.py:98
+msgid "rooms"
+msgstr ""
+
+#: hospitals/models.py:116
+msgid "Choose a service of the same hospital."
+msgstr ""
+
+#: navigation/apps.py:7
+msgid "Directions"
+msgstr ""
+
+#: navigation/models.py:19
+msgid "place"
+msgstr ""
+
+#: navigation/models.py:19
+msgid "Short, such as \"Building B, floor 1\"."
+msgstr ""
+
+#: navigation/models.py:22
+msgid "steps"
+msgstr ""
+
+#: navigation/models.py:22
+msgid "From the main entrance. Write one step on each line."
+msgstr ""
+
+#: navigation/models.py:24
+msgid "steps in Kinyarwanda"
+msgstr ""
+
+#: navigation/models.py:25
+msgid "steps in French"
+msgstr ""
+
+#: navigation/models.py:28 navigation/models.py:29
+msgid "directions"
+msgstr ""
+
+#: navigation/templates/navigation/directions.html:3
+#: navigation/templates/navigation/directions.html:5
+msgid "Find your way"
+msgstr "Shaka inzira"
+
+#: navigation/templates/navigation/directions.html:6
+msgid "Start at the main entrance."
+msgstr "Tangirira ku muryango munini."
+
+#: navigation/templates/navigation/directions.html:14
+msgid "No directions yet. Please ask at reception."
+msgstr "Nta cyerekezo kirashyirwamo. Baza aho bakirira abantu."
+
+#: notifications/apps.py:7
+msgid "Waiting-room screen"
+msgstr ""
+
+#: notifications/models.py:15
+msgid "text"
+msgstr ""
+
+#: notifications/models.py:17
+msgid "Everyone can read this. Never write about a patient."
+msgstr ""
+
+#: notifications/models.py:19
+msgid "text in Kinyarwanda"
+msgstr ""
+
+#: notifications/models.py:20
+msgid "text in French"
+msgstr ""
+
+#: notifications/models.py:24
+msgid "announcement"
+msgstr ""
+
+#: notifications/models.py:25
+msgid "announcements"
+msgstr ""
+
+#: patients/apps.py:7 templates/base.html:15
+msgid "Patients"
+msgstr "Abarwayi"
+
+#: patients/forms.py:12 patients/templates/patients/detail.html:13
+msgid "Phone number"
+msgstr "Nimero ya telefone"
+
+#: patients/forms.py:50
+msgid "Enter a valid phone number, for example 0788 123 456."
+msgstr "Andika nimero ya telefone yuzuye, urugero 0788 123 456."
+
+#: patients/forms.py:57 patients/templates/patients/hidden.html:9
+msgid "Reason"
+msgstr "Impamvu"
+
+#: patients/forms.py:58
+msgid "Choose a reason"
+msgstr "Hitamo impamvu"
+
+#: patients/forms.py:64
+msgid "Name, phone number or patient number"
+msgstr "Izina, telefone cyangwa nimero y'umurwayi"
+
+#: patients/models.py:20
+msgid "Use only letters, spaces, hyphens, dots and apostrophes."
+msgstr "Koresha inyuguti, umwanya, akanyerezo, akadomo n'akato gusa."
+
+#: patients/models.py:34
+msgid "Female"
+msgstr "Gore"
+
+#: patients/models.py:35
+msgid "Male"
+msgstr "Gabo"
+
+#: patients/models.py:43
+msgid "Duplicate of another record"
+msgstr "Yanditswe kabiri"
+
+#: patients/models.py:44
+msgid "Registered by mistake"
+msgstr "Yanditswe ku bw'ikosa"
+
+#: patients/models.py:53
+msgid "patient number"
+msgstr "nimero y'umurwayi"
+
+#: patients/models.py:56
+msgid "family name"
+msgstr "izina ry'umuryango"
+
+#: patients/models.py:59
+msgid "given name"
+msgstr "izina bwite"
+
+#: patients/models.py:65
+msgid "identity unknown"
+msgstr "umwirondoro utazwi"
+
+#: patients/models.py:67
+msgid "For example, an unconscious patient. Names can be added later."
+msgstr "Urugero, umurwayi utumva. Amazina ashobora kongerwamo nyuma."
+
+#: patients/models.py:69
+msgid "date of birth"
+msgstr "itariki y'amavuko"
+
+#: patients/models.py:71
+msgid "date of birth is estimated"
+msgstr "itariki y'amavuko iragereranyijwe"
+
+#: patients/models.py:73
+msgid "sex"
+msgstr "igitsina"
+
+#: patients/models.py:75
+msgid "phone number"
+msgstr "nimero ya telefone"
+
+#: patients/models.py:82
+msgid "preferred language"
+msgstr "ururimi yifuza"
+
+#: patients/models.py:91
+msgid "registered by"
+msgstr ""
+
+#: patients/models.py:96
+msgid "registered at"
+msgstr ""
+
+#: patients/models.py:103 queues/models.py:12
+msgid "patient"
+msgstr "umurwayi"
+
+#: patients/models.py:104
+msgid "patients"
+msgstr "abarwayi"
+
+#: patients/models.py:115
+msgid "Enter both names, or mark the identity as unknown."
+msgstr "Andika amazina yombi, cyangwa ugaragaze ko umwirondoro utazwi."
+
+#: patients/models.py:143
+msgid "Both names are filled in, so untick \"identity unknown\"."
+msgstr "Amazina yombi yanditswe, kuraho akamenyetso ka \"umwirondoro utazwi\"."
+
+#: patients/models.py:149
+msgid "The date of birth cannot be in the future."
+msgstr "Itariki y'amavuko ntishobora kuba mu gihe kizaza."
+
+#: patients/models.py:151
+msgid "Check the year of birth."
+msgstr "Reba neza umwaka w'amavuko."
+
+#: patients/models.py:153
+msgid "Enter the estimated date of birth."
+msgstr "Andika itariki y'amavuko igereranyijwe."
+
+#: patients/templates/patients/_table.html:5 patients/templates/patients/hidden.html:9
+msgid "Number"
+msgstr "Nimero"
+
+#: patients/templates/patients/_table.html:6 patients/templates/patients/detail.html:7
+#: queues/templates/queues/room.html:41 templates/accounts/list.html:8
+msgid "Name"
+msgstr "Izina"
+
+#: patients/templates/patients/_table.html:7 patients/templates/patients/detail.html:9
+msgid "Date of birth"
+msgstr "Itariki y'amavuko"
+
+#: patients/templates/patients/_table.html:8 patients/templates/patients/detail.html:11
+msgid "Sex"
+msgstr "Igitsina"
+
+#: patients/templates/patients/_table.html:15 patients/templates/patients/detail.html:8
+#: queues/templates/queues/_name.html:1 queues/templates/queues/ticket_form.html:6
+msgid "Identity unknown"
+msgstr "Umwirondoro utazwi"
+
+#: patients/templates/patients/_table.html:16 patients/templates/patients/detail.html:10
+msgid "estimated"
+msgstr "iragereranyijwe"
+
+#: patients/templates/patients/detail.html:15
+msgid "Preferred language"
+msgstr "Ururimi yifuza"
+
+#: patients/templates/patients/detail.html:18 queues/templates/queues/ticket_form.html:3
+#: queues/templates/queues/ticket_form.html:5
+msgid "Give a ticket"
+msgstr "Tanga itike"
+
+#: patients/templates/patients/detail.html:19 templates/accounts/list.html:16
+msgid "Edit"
+msgstr "Hindura"
+
+#: patients/templates/patients/detail.html:20 patients/templates/patients/hide.html:10
+msgid "Hide this record"
+msgstr "Hisha uyu mwirondoro"
+
+#: patients/templates/patients/form.html:3 patients/templates/patients/form.html:5
+msgid "Register a patient"
+msgstr "Andika umurwayi"
+
+#: patients/templates/patients/form.html:5
+msgid "Edit patient"
+msgstr "Hindura umurwayi"
+
+#: patients/templates/patients/form.html:15
+msgid "Not saved: this patient was just changed"
+msgstr "Ntibyabitswe: uyu murwayi amaze guhindurwa"
+
+#: patients/templates/patients/form.html:16
+msgid ""
+"Someone else edited this patient while your form was open. Open the latest version "
+"and make your change again."
+msgstr ""
+"Undi muntu yahinduye uyu murwayi igihe ifishi yawe yari ifunguye. Fungura ibishya "
+"maze wongere ukore impinduka yawe."
+
+#: patients/templates/patients/form.html:17
+msgid "Open the latest version"
+msgstr "Fungura ibishya"
+
+#: patients/templates/patients/form.html:22
+msgid "Is this the same person?"
+msgstr "Ese ni umuntu umwe?"
+
+#: patients/templates/patients/form.html:23
+msgid ""
+"Similar patients are already registered. If one of them is this person, open that "
+"record instead of saving."
+msgstr ""
+"Hari abarwayi basa n'uyu basanzwe banditse. Niba umwe muri bo ari we, fungura "
+"umwirondoro we aho kubika."
+
+#: patients/templates/patients/form.html:29
+msgid "This is a different person: save"
+msgstr "Uyu ni undi muntu: bika"
+
+#: patients/templates/patients/form.html:29 templates/accounts/form.html:9
+msgid "Save"
+msgstr "Bika"
+
+#: patients/templates/patients/form.html:30 patients/templates/patients/hide.html:11
+#: queues/templates/queues/ticket_form.html:26 templates/accounts/form.html:10
+msgid "Cancel"
+msgstr "Reka"
+
+#: patients/templates/patients/hidden.html:3 patients/templates/patients/hidden.html:5
+#: templates/base.html:23
+msgid "Hidden records"
+msgstr "Imyirondoro yahishwe"
+
+#: patients/templates/patients/hidden.html:6
+msgid ""
+"Restore a record that was hidden by mistake. Names are not shown here, to protect "
+"patients."
+msgstr ""
+"Garura umwirondoro wahishwe ku bw'ikosa. Amazina ntagaragara hano, mu rwego rwo "
+"kurinda abarwayi."
+
+#: patients/templates/patients/hidden.html:9
+msgid "Hidden by"
+msgstr "Wahishwe na"
+
+#: patients/templates/patients/hidden.html:9
+msgid "When"
+msgstr "Igihe"
+
+#: patients/templates/patients/hidden.html:17
+msgid "Restore"
+msgstr "Garura"
+
+#: patients/templates/patients/hidden.html:23
+msgid "No record is hidden."
+msgstr "Nta mwirondoro wahishwe."
+
+#: patients/templates/patients/hide.html:5
+msgid "Hide patient"
+msgstr "Hisha umurwayi"
+
+#: patients/templates/patients/hide.html:6
+msgid ""
+"The record will no longer appear in searches. It is not deleted, and your name and "
+"the reason are logged."
+msgstr ""
+"Uyu mwirondoro ntuzongera kugaragara mu gushakisha. Ntusibwa, kandi izina ryawe "
+"n'impamvu birabikwa."
+
+#: patients/templates/patients/search.html:3 patients/templates/patients/search.html:5
+msgid "Find a patient"
+msgstr "Shaka umurwayi"
+
+#: patients/templates/patients/search.html:9
+msgid "Search"
+msgstr "Shaka"
+
+#: patients/templates/patients/search.html:15
+msgid "More patients match. Type more to narrow the search."
+msgstr "Hari abandi barwayi bahuye n'ibyo washatse. Andika ibirenzeho."
+
+#: patients/templates/patients/search.html:17
+msgid "No patient found."
+msgstr "Nta murwayi wabonetse."
+
+#: patients/templates/patients/search.html:19
+msgid "Register a new patient"
+msgstr "Andika umurwayi mushya"
+
+#: patients/templates/patients/search.html:21
+msgid "Search first. If the patient is not found, you can register them."
+msgstr "Banza ushakishe. Niba umurwayi atabonetse, ushobora kumwandika."
+
+#: patients/views.py:64
+msgid "This patient is in a queue. Cancel or finish the ticket first."
+msgstr "Uyu murwayi ari ku murongo. Banza uhagarike cyangwa urangize itike."
+
+#: patients/views.py:67
+msgid "The record is now hidden."
+msgstr "Umwirondoro wahishwe."
+
+#: patients/views.py:109
+msgid "The record is visible again."
+msgstr "Umwirondoro wongeye kugaragara."
+
+#: patients/views.py:141
+msgid "Patient saved."
+msgstr "Umurwayi yabitswe."
+
+#: queues/apps.py:7
+msgid "Queues"
+msgstr ""
+
+#: queues/forms.py:19
+msgid "Then send the patient to"
+msgstr "Hanyuma ohereza umurwayi muri"
+
+#: queues/forms.py:22
+msgid "Nowhere else"
+msgstr "Nta handi"
+
+#: queues/models.py:16 queues/models.py:63
+msgid "date"
+msgstr ""
+
+#: queues/models.py:19 queues/models.py:53
+msgid "visit"
+msgstr ""
+
+#: queues/models.py:20
+msgid "visits"
+msgstr ""
+
+#: queues/models.py:36 queues/templates/queues/room.html:37
+msgid "Waiting"
+msgstr "Bategereje"
+
+#: queues/models.py:38
+msgid "Being served"
+msgstr "Arimo kwakirwa"
+
+#: queues/models.py:66
+msgid "letter"
+msgstr ""
+
+#: queues/models.py:67
+msgid "number"
+msgstr ""
+
+#: queues/models.py:69
+msgid "status"
+msgstr ""
+
+#: queues/models.py:72
+msgid "urgent"
+msgstr ""
+
+#: queues/models.py:81
+msgid "first called at"
+msgstr ""
+
+#: queues/models.py:83
+msgid "last called at"
+msgstr ""
+
+#: queues/models.py:84
+msgid "started at"
+msgstr ""
+
+#: queues/models.py:85
+msgid "finished at"
+msgstr ""
+
+#: queues/models.py:88
+msgid "issued by"
+msgstr ""
+
+#: queues/models.py:92
+msgid "issued at"
+msgstr ""
+
+#: queues/models.py:95
+msgid "ticket"
+msgstr ""
+
+#: queues/models.py:96
+msgid "tickets"
+msgstr ""
+
+#: queues/services.py:108
+msgid "Someone else has just changed this ticket."
+msgstr "Undi muntu amaze guhindura iyi tike."
+
+#: queues/services.py:122
+msgid "Finish with the current patient first."
+msgstr "Banza urangize umurwayi uri kumwe na we."
+
+#: queues/services.py:140 queues/templates/queues/room.html:61
+msgid "Nobody is waiting."
+msgstr "Nta muntu utegereje."
+
+#: queues/services.py:151
+msgid "This patient already has a newer ticket."
+msgstr "Uyu murwayi asanzwe afite itike nshya."
+
+#: queues/templates/queues/room.html:6
+msgid "Change room"
+msgstr "Hindura icyumba"
+
+#: queues/templates/queues/room.html:6
+msgid "Refresh"
+msgstr "Ongera urebe"
+
+#: queues/templates/queues/room.html:12
+msgid "Speaks"
+msgstr "Avuga"
+
+#: queues/templates/queues/room.html:16
+msgid "Start"
+msgstr "Tangira"
+
+#: queues/templates/queues/room.html:17
+msgid "Call again"
+msgstr "Ongera uhamagare"
+
+#: queues/templates/queues/room.html:29
+msgid "No patient in this room."
+msgstr "Nta murwayi uri muri iki cyumba."
+
+#: queues/templates/queues/room.html:32
+msgid "Call next"
+msgstr "Hamagara ukurikira"
+
+#: queues/templates/queues/room.html:39
+msgid "Only you decide what is urgent. HOSFLOW never does."
+msgstr "Ni wowe wenyine wemeza icyihutirwa. HOSFLOW ntibikora na rimwe."
+
+#: queues/templates/queues/room.html:41
+msgid "Ticket"
+msgstr "Itike"
+
+#: queues/templates/queues/room.html:41
+msgid "Since"
+msgstr "Kuva"
+
+#: queues/templates/queues/room.html:41
+msgid "Urgency"
+msgstr "Ubwihutirwe"
+
+#: queues/templates/queues/room.html:50
+msgid "Urgent"
+msgstr "Byihutirwa"
+
+#: queues/templates/queues/room.html:51
+msgid "Not urgent"
+msgstr "Ntibyihutirwa"
+
+#: queues/templates/queues/room.html:53
+msgid "Mark urgent"
+msgstr "Shyiraho ko byihutirwa"
+
+#: queues/templates/queues/room.html:72
+msgid "Call now"
+msgstr "Hamagara nonaha"
+
+#: queues/templates/queues/room_choose.html:3 queues/templates/queues/room_choose.html:5
+msgid "Choose your room"
+msgstr "Hitamo icyumba cyawe"
+
+#: queues/templates/queues/room_choose.html:14
+msgid ""
+"You have no room yet. Ask your administrator to assign you to a service that has a "
+"room."
+msgstr "Nta cyumba ufite. Saba umuyobozi akugenere serivisi ifite icyumba."
+
+#: queues/templates/queues/ticket.html:20
+msgid "Print"
+msgstr "Capa"
+
+#: queues/templates/queues/ticket.html:21
+msgid "Next patient"
+msgstr "Umurwayi ukurikira"
+
+#: queues/templates/queues/ticket_form.html:9
+msgid "Today's tickets"
+msgstr "Amatike y'uyu munsi"
+
+#: queues/templates/queues/ticket_form.html:14
+msgid "Cancel this ticket"
+msgstr "Hagarika iyi tike"
+
+#: queues/templates/queues/ticket_form.html:25
+msgid "Give ticket"
+msgstr "Tanga itike"
+
+#: queues/templates/queues/ticket_form.html:29
+msgid "No service is open. Ask the person who manages HOSFLOW to add one."
+msgstr "Nta serivisi ifunguye. Saba ushinzwe HOSFLOW kuyongeramo."
+
+#: queues/views.py:41
+msgid "This patient already has a ticket for this service."
+msgstr "Uyu murwayi asanzwe afite itike y'iyi serivisi."
+
+#: queues/views.py:98
+msgid "The ticket is cancelled."
+msgstr "Itike yahagaritswe."
+
+#: queues/views.py:196
+msgid "Choose a service from the list."
+msgstr "Hitamo serivisi iri ku rutonde."
+
+#: templates/403.html:3 templates/403.html:5
+msgid "No access"
+msgstr "Ntubyemerewe"
+
+#: templates/403.html:6
+msgid "Your account does not have permission to open this page."
+msgstr "Konti yawe ntiyemerewe gufungura uru rupapuro."
+
+#: templates/accounts/list.html:3 templates/accounts/list.html:5 templates/base.html:22
+msgid "Staff"
+msgstr "Abakozi"
+
+#: templates/accounts/list.html:8
+msgid "Username"
+msgstr "Izina ukoresha"
+
+#: templates/accounts/list.html:8
+msgid "Role"
+msgstr "Inshingano"
+
+#: templates/accounts/list.html:8
+msgid "Services"
+msgstr "Serivisi"
+
+#: templates/accounts/list.html:12
+msgid "inactive"
+msgstr "ntikora"
+
+#: templates/accounts/list.html:16
+msgid "New password"
+msgstr "Ijambobanga rishya"
+
+#: templates/base.html:18
+msgid "My room"
+msgstr "Icyumba cyanjye"
+
+#: templates/base.html:25
+msgid "Password"
+msgstr "Ijambobanga"
+
+#: templates/base.html:28
+msgid "Log out"
+msgstr "Sohoka"
+
+#: templates/locked_out.html:3 templates/locked_out.html:5
+msgid "Login paused"
+msgstr "Kwinjira byahagaritswe"
+
+#: templates/locked_out.html:6
+msgid ""
+"Too many wrong passwords were entered on this computer. Wait 15 minutes, then try "
+"again."
+msgstr ""
+"Hanyujijwe amagambobanga menshi atari yo kuri iyi mudasobwa. Tegereza iminota 15, "
+"hanyuma wongere ugerageze."
+
+#: templates/registration/login.html:3 templates/registration/login.html:5
+#: templates/registration/login.html:10
+msgid "Log in"
+msgstr "Injira"
+
+msgid "username"
+msgstr "izina ukoresha"
+
+msgid "password"
+msgstr "ijambobanga"
+
+msgid "first name"
+msgstr "izina bwite"
+
+msgid "last name"
+msgstr "izina ry'umuryango"
+
+msgid "Old password"
+msgstr "Ijambobanga risanzwe"
+
+msgid "New password confirmation"
+msgstr "Emeza ijambobanga rishya"
+
+msgid "Password confirmation"
+msgstr "Emeza ijambobanga"
+
+msgid "This field is required."
+msgstr "Uyu mwanya ugomba kuzuzwa."
+
+msgid "Enter a valid date."
+msgstr "Andika itariki yemewe."
+
+msgid "Select a valid choice. That choice is not one of the available choices."
+msgstr "Hitamo kimwe mu biri ku rutonde."
+
+#, python-format
+msgid ""
+"Please enter a correct %(username)s and password. Note that both fields may be case-"
+"sensitive."
+msgstr "Izina ukoresha cyangwa ijambobanga si byo. Ongera ugerageze."
+

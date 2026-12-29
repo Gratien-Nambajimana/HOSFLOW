@@ -89,6 +89,14 @@ class DuplicateTests(PatientTestCase):
                 unknown, self.receptionist, ['family_name', 'given_name'], version=1
             )
 
+    def test_known_namesakes_do_not_warn_again_on_a_phone_change(self):
+        first = self.register()
+        second = self.register(reviewed=[str(first.pk)])
+        second.phone = '+250788123456'
+        update_patient(second, self.receptionist, ['phone'], version=1)
+        second.refresh_from_db()
+        self.assertEqual(second.phone, '+250788123456')
+
     def test_accents_and_capitals_are_ignored(self):
         self.register(family_name='Émilien', given_name='Zoé')
         for family, given in (('Emilien', 'Zoe'), ('ÉMILIEN', 'ZOÉ')):

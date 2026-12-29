@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Find your way" %}{% endblock %}
+{% block content %}
+  <h1>{% translate "Find your way" %}</h1>
+  <p>{% translate "Start at the main entrance." %}</p>
+  {% for item in places %}
+    <section class="card">
+      <h2>{{ item.name }}</h2>
+      <p><strong>{{ item.place }}</strong></p>
+      <ol>{% for step in item.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+    </section>
+  {% empty %}
+    <p>{% translate "No directions yet. Please ask at reception." %}</p>
+  {% endfor %}
+{% endblock %}

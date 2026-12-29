@@ -194,7 +194,6 @@ class TicketPageTests(QueueTestCase):
         self.assertRedirects(self.client.get(url), f'/login/?next={url}')
         for role, status in (
             (User.Role.NURSE, 200),
-            (User.Role.DOCTOR, 403),
             (User.Role.ADMINISTRATOR, 403),
         ):
             with self.subTest(role=role):
@@ -204,6 +203,13 @@ class TicketPageTests(QueueTestCase):
                 self.assertEqual(
                     self.post().status_code, 302 if status == 200 else 403
                 )
+
+    def test_doctors_can_print_a_ticket_but_not_open_the_patient(self):
+        url = self.post().url
+        self.client.force_login(self.staff('doctor', User.Role.DOCTOR))
+        self.assertEqual(self.client.get(url).status_code, 200)
+        self.assertEqual(self.client.get(give(self.patient)).status_code, 403)
+        self.assertEqual(self.post().status_code, 403)
 
     def test_no_open_service_shows_an_explanation(self):
         Service.objects.update(is_active=False)

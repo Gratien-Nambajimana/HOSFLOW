@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ room.name }}{% endblock %}
+{% block content %}
+  <h1>{{ room.name }} · {{ room.service.name }}</h1>
+  <p><a href="{% url 'queues:room_choose' %}">{% translate "Change room" %}</a> · <a href="{% url 'queues:room' %}">{% translate "Refresh" %}</a></p>
+
+  <section class="card">
+    {% if current %}
+      {% with patient=current.visit.patient %}
+        <p class="ticket-number">{{ current.reference }}</p>
+        <p>{% include "queues/_name.html" %} · {{ current.get_status_display }} · {% translate "Speaks" %} {{ patient.get_preferred_language_display }}</p>
+      {% endwith %}
+      {% if current.status == 'called' %}
+        <div class="actions">
+          {% include "queues/_action.html" with action="start" ticket=current label=_("Start") %}
+          {% include "queues/_action.html" with action="announce" ticket=current label=_("Call again") style="secondary" %}
+          {% include "queues/_action.html" with action="missed" ticket=current label=_("Did not come") style="secondary" %}
+        </div>
+      {% else %}
+        <form method="post" action="{% url 'queues:room_action' 'finish' %}" class="stack">
+          {% csrf_token %}
+          <input type="hidden" name="ticket" value="{{ current.pk }}">
+          {{ finish_form.as_div }}
+          <button>{% translate "Finished" %}</button>
+        </form>
+      {% endif %}
+    {% else %}
+      <p>{% translate "No patient in this room." %}</p>
+      <form method="post" action="{% url 'queues:room_action' 'call-next' %}">
+        {% csrf_token %}
+        <button{% if not waiting %} disabled{% endif %}>{% translate "Call next" %}</button>
+      </form>
+    {% endif %}
+  </section>
+
+  <h2>{% translate "Waiting" %} ({{ waiting|length }})</h2>
+  {% if waiting %}
+    <p class="helptext">{% translate "Only you decide what is urgent. HOSFLOW never does." %}</p>
+    <table>
+      <thead><tr><th>{% translate "Ticket" %}</th><th>{% translate "Name" %}</th><th>{% translate "Since" %}</th><th>{% translate "Urgency" %}</th></tr></thead>
+      <tbody>
+        {% for ticket in waiting %}
+          <tr{% if ticket.is_urgent %} class="urgent"{% endif %}>
+            <td>{{ ticket.reference }}</td>
+            <td>{% include "queues/_name.html" with patient=ticket.visit.patient %}</td>
+            <td>{{ ticket.created_at|date:"H:i" }}</td>
+            <td>
+              {% if ticket.is_urgent %}
+                <strong>{% translate "Urgent" %}</strong>
+                {% include "queues/_action.html" with action="not-urgent" label=_("Not urgent") style="secondary" %}
+              {% else %}
+                {% include "queues/_action.html" with action="urgent" label=_("Mark urgent") style="secondary" %}
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>{% translate "Nobody is waiting." %}</p>
+  {% endif %}
+
+  {% if missed %}
+    <h2>{% translate "Did not come" %}</h2>
+    <table>
+      <tbody>
+        {% for ticket in missed %}
+          <tr>
+            <td>{{ ticket.reference }}</td>
+            <td>{% include "queues/_name.html" with patient=ticket.visit.patient %}</td>
+            <td>{% include "queues/_action.html" with action="call-missed" label=_("Call now") style="secondary" %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

@@ -9,11 +9,12 @@ from .models import User
 class UserAdmin(DjangoUserAdmin):
     list_display = ['username', 'last_name', 'first_name', 'role', 'hospital', 'is_active']
     list_filter = ['role', 'is_active', 'hospital']
+    filter_horizontal = [*DjangoUserAdmin.filter_horizontal, 'services']
     fieldsets = DjangoUserAdmin.fieldsets + (
-        (_('Hospital role'), {'fields': ['hospital', 'role']}),
+        (_('Hospital role'), {'fields': ['hospital', 'role', 'services']}),
     )
     add_fieldsets = DjangoUserAdmin.add_fieldsets + (
-        (_('Hospital role'), {'fields': ['hospital', 'role']}),
+        (_('Hospital role'), {'fields': ['hospital', 'role', 'services']}),
     )
 
     def get_form(self, request, obj=None, **kwargs):

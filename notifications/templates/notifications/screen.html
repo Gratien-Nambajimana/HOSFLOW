@@ -1,0 +1,30 @@
+{% load static %}<!DOCTYPE html>
+<html lang="rw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HOSFLOW</title>
+  <link rel="stylesheet" href="{% static 'css/screen.css' %}">
+</head>
+{# Fixed words in three languages: the whole waiting room shares one screen. #}
+<body{% if hospital %} data-url="{% url 'notifications:screen_data' hospital.pk %}"{% endif %}>
+  <header>
+    <strong>{{ hospital.name|default:"HOSFLOW" }}</strong>
+    <button type="button" id="sound">🔔 Sound</button>
+    <time id="clock"></time>
+  </header>
+  <p id="offline" role="alert" hidden>Ibyerekanwa ntibigezweho. Baza abakozi. · This screen is not up to date. Please ask staff. · Cet écran n’est pas à jour. Demandez au personnel.</p>
+  <main>
+    <section>
+      <h1>Nimero · Number · Numéro <span>→ Icyumba · Room · Salle</span></h1>
+      <ul id="called" aria-live="polite"></ul>
+    </section>
+    <section>
+      <h1>Abakurikira · Next · Suivants</h1>
+      <div id="waiting"></div>
+    </section>
+  </main>
+  <footer id="announcement"></footer>
+  <script src="{% static 'js/screen.js' %}" defer></script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 from django.contrib.auth import get_user_model
+from django.db import DatabaseError, transaction
 from django.test import TestCase
 from django.urls import reverse
 
@@ -29,6 +30,14 @@ class AuditLogTests(TestCase):
             self.entry.save()
         with self.assertRaises(TypeError):
             self.entry.delete()
+
+    def test_database_refuses_bulk_changes(self):
+        entries = AuditLog.objects.filter(pk=self.entry.pk)
+        with self.assertRaises(DatabaseError), transaction.atomic():
+            entries.update(action='viewed')
+        with self.assertRaises(DatabaseError), transaction.atomic():
+            entries.delete()
+        self.assertEqual(entries.get().action, 'updated')
 
     def test_admin_is_read_only(self):
         self.client.force_login(self.superuser)
