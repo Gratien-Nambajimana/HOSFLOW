@@ -3,16 +3,27 @@ from django.db import models
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
+from patients.models import Patient
+
 
 class Visit(models.Model):
     """One patient's day at the hospital. It can include several tickets."""
 
+    # Empty when the hospital uses "queue only": nobody knows who it is.
     patient = models.ForeignKey(
-        'patients.Patient',
+        Patient,
         verbose_name=_('patient'),
         on_delete=models.PROTECT,
         related_name='visits',
+        null=True,
+        blank=True,
     )
+    # Used only without a patient, who has a preferred language of their own.
+    ticket_language = models.CharField(
+        _('ticket language'), max_length=2, choices=Patient.Language.choices, blank=True
+    )
+    # Identifies one opened form, so a double click cannot give two tickets.
+    form_token = models.UUIDField(null=True, unique=True, editable=False)
     date = models.DateField(_('date'))
 
     class Meta:
@@ -26,7 +37,15 @@ class Visit(models.Model):
         ]
 
     def __str__(self):
-        return f'{self.patient} {self.date}'
+        return f'{self.patient or "–"} {self.date}'
+
+    @property
+    def language(self):
+        return self.patient.preferred_language if self.patient else self.ticket_language
+
+    @property
+    def language_name(self):
+        return Patient.Language(self.language).label
 
 
 class Ticket(models.Model):

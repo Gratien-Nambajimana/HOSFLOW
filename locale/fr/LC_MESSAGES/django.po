@@ -1046,3 +1046,27 @@ msgstr "Rien n’a été modifié. Cela arrive quand quelqu’un se connecte ou 
 #: templates/403_csrf.html:7
 msgid "Go to the start page"
 msgstr "Aller à la page d’accueil"
+
+#: hospitals/models.py:17
+msgid "register patients"
+msgstr "enregistrer les patients"
+
+#: hospitals/models.py:20
+msgid "Untick for \"queue only\": tickets are given without asking who the patient is. Existing patient records are kept but cannot be opened."
+msgstr "Décochez pour « file d’attente seulement » : les tickets sont donnés sans demander qui est le patient. Les dossiers existants sont conservés mais ne peuvent pas être ouverts."
+
+#: queues/forms.py:23
+msgid "Ticket language"
+msgstr "Langue du ticket"
+
+#: queues/models.py:23
+msgid "ticket language"
+msgstr "langue du ticket"
+
+#: queues/templates/queues/quick_ticket.html:12
+msgid "Choose the service the patient needs:"
+msgstr "Choisissez le service dont le patient a besoin :"
+
+#: queues/templates/queues/quick_ticket.html:22
+msgid "Latest tickets still waiting"
+msgstr "Derniers tickets en attente"

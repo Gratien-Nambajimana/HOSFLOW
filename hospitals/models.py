@@ -13,6 +13,14 @@ class Hospital(models.Model):
     """
 
     name = models.CharField(_('name'), max_length=200, unique=True)
+    registers_patients = models.BooleanField(
+        _('register patients'),
+        default=True,
+        help_text=_(
+            'Untick for "queue only": tickets are given without asking who the '
+            'patient is. Existing patient records are kept but cannot be opened.'
+        ),
+    )
     created_at = models.DateTimeField(_('created at'), auto_now_add=True)
 
     class Meta:

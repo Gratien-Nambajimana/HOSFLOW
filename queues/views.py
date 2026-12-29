@@ -1,3 +1,5 @@
+import uuid
+
 from django.contrib import messages
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
@@ -20,7 +22,7 @@ from patients.permissions import PatientAccessMixin
 from patients.services import patients_for
 
 from . import services
-from .forms import FinishForm, TicketForm
+from .forms import FinishForm, QuickTicketForm, TicketForm
 from .models import Ticket
 from .texts import TICKET_TEXTS
 
@@ -63,6 +65,51 @@ class TicketCreateView(PatientAccessMixin, View):
         )
 
 
+class QuickTicketView(RoleRequiredMixin, View):
+    """Reception's page when the hospital uses "queue only"."""
+
+    roles = RECEPTION_ROLES
+    max_tickets = 10
+
+    def test_func(self):
+        return (
+            super().test_func() and not self.request.user.hospital.registers_patients
+        )
+
+    def get(self, request):
+        return self.show(QuickTicketForm(user=request.user))
+
+    def post(self, request):
+        form = QuickTicketForm(request.POST, user=request.user)
+        if not form.is_valid():
+            return self.show(form)
+        try:
+            token = uuid.UUID(request.POST.get('form_token', ''))
+        except ValueError:
+            token = None
+        ticket, _created = services.issue_quick_ticket(
+            request.user, form_token=token, **form.cleaned_data
+        )
+        return redirect('queues:ticket', pk=ticket.pk)
+
+    def show(self, form):
+        waiting = services.tickets_for(self.request.user).filter(
+            date=timezone.localdate(), status=Ticket.Status.WAITING
+        )
+        return render(
+            self.request,
+            'queues/quick_ticket.html',
+            {
+                'form': form,
+                'form_token': uuid.uuid4(),
+                'services': services.services_for(self.request.user),
+                'tickets': waiting.select_related('service').order_by('-pk')[
+                    : self.max_tickets
+                ],
+            },
+        )
+
+
 class TicketView(RoleRequiredMixin, View):
     """The page that is printed. It must never show who the patient is."""
 
@@ -75,7 +122,7 @@ class TicketView(RoleRequiredMixin, View):
             ),
             pk=pk,
         )
-        language = ticket.visit.patient.preferred_language
+        language = ticket.visit.language
         directions = Directions.objects.filter(service=ticket.service).first()
         return render(
             request,
@@ -91,7 +138,9 @@ class TicketView(RoleRequiredMixin, View):
         )
 
 
-class TicketCancelView(PatientAccessMixin, View):
+class TicketCancelView(RoleRequiredMixin, View):
+    roles = RECEPTION_ROLES
+
     def post(self, request, pk):
         try:
             ticket = services.cancel(request.user, pk)
@@ -101,6 +150,8 @@ class TicketCancelView(PatientAccessMixin, View):
             messages.error(request, error)
             return redirect('home')
         messages.success(request, _('The ticket is cancelled.'))
+        if not request.user.hospital.registers_patients:
+            return redirect('queues:quick_ticket')
         return redirect('queues:ticket_create', pk=ticket.visit.patient_id)
 
 
@@ -155,6 +206,7 @@ class RoomView(RoomMixin, View):
                     'visit__patient'
                 ),
                 'missed': missed.select_related('visit__patient'),
+                'show_names': request.user.hospital.registers_patients,
                 'can_decide_urgency': request.user.role in CARE_ROLES,
                 'finish_form': FinishForm(user=request.user, room=room),
             },

@@ -12,7 +12,11 @@
     {% if user.is_authenticated %}
       <nav>
         {% if user.role == 'receptionist' or user.role == 'nurse' %}
-          <a href="{% url 'patients:search' %}">{% translate "Patients" %}</a>
+          {% if user.hospital.registers_patients %}
+            <a href="{% url 'patients:search' %}">{% translate "Patients" %}</a>
+          {% else %}
+            <a href="{% url 'queues:quick_ticket' %}">{% translate "Tickets" %}</a>
+          {% endif %}
         {% endif %}
         {% if user.role == 'nurse' or user.role == 'doctor' or user.role == 'service_staff' %}
           <a href="{% url 'queues:room' %}">{% translate "My room" %}</a>
@@ -20,7 +24,7 @@
         {% if user.role == 'administrator' %}
           <a href="{% url 'analytics:report' %}">{% translate "Reports" %}</a>
           <a href="{% url 'accounts:list' %}">{% translate "Staff" %}</a>
-          <a href="{% url 'patients:hidden' %}">{% translate "Hidden records" %}</a>
+          {% if user.hospital.registers_patients %}<a href="{% url 'patients:hidden' %}">{% translate "Hidden records" %}</a>{% endif %}
         {% endif %}
         <a href="{% url 'own_password' %}">{% translate "Password" %}</a>
         <form method="post" action="{% url 'logout' %}">

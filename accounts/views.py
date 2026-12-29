@@ -30,7 +30,9 @@ class HomeView(LoginRequiredMixin, View):
         if user.role == Role.NURSE and user.services.exists():
             return redirect('queues:room')
         if user.role in {Role.NURSE, Role.RECEPTIONIST}:
-            return redirect('patients:search')
+            if user.hospital.registers_patients:
+                return redirect('patients:search')
+            return redirect('queues:quick_ticket')
         return redirect('admin:index')
 
 

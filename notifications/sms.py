@@ -26,7 +26,8 @@ Status = SmsMessage.Status
 
 
 def may_receive_sms(patient):
-    return bool(patient.sms_consent and patient.phone and patient.is_active)
+    # There is no patient when the hospital uses "queue only".
+    return bool(patient and patient.sms_consent and patient.phone and patient.is_active)
 
 
 def _is_new(ticket):

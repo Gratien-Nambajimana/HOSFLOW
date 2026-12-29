@@ -77,7 +77,37 @@ def issue_ticket(user, patient_id, service):
     patient = patients_for(user).get(pk=patient_id)
     today = timezone.localdate()
     visit, _created = Visit.objects.get_or_create(patient=patient, date=today)
+    return _issue(user, visit, service)
 
+
+@transaction.atomic
+def issue_quick_ticket(user, service, language, form_token=None):
+    """Give a ticket without knowing who the patient is ("queue only").
+
+    If the same form was already used for the same ticket, return that one.
+    Returns (ticket, created).
+    """
+    if user.hospital.registers_patients:
+        raise PermissionDenied
+    lock_hospital(user.hospital_id)
+    if form_token and Visit.objects.filter(form_token=form_token).exists():
+        used = tickets_for(user).filter(
+            visit__form_token=form_token,
+            visit__ticket_language=language,
+            service=service,
+            created_by=user,
+        ).first()
+        if used:
+            return used, False
+        form_token = None  # reused for someone else: give a normal new ticket
+    visit = Visit.objects.create(
+        date=timezone.localdate(), ticket_language=language, form_token=form_token
+    )
+    return _issue(user, visit, service)
+
+
+def _issue(user, visit, service):
+    """Add a ticket to today's visit. The hospital must already be locked."""
     existing = visit.tickets.filter(
         service=service, status__in=Ticket.OPEN_STATUSES
     ).first()
@@ -85,13 +115,13 @@ def issue_ticket(user, patient_id, service):
         return existing, False
 
     last = Ticket.objects.filter(
-        hospital_id=user.hospital_id, date=today, letter=service.ticket_letter
+        hospital_id=user.hospital_id, date=visit.date, letter=service.ticket_letter
     ).aggregate(last=Max('number'))['last']
     ticket = Ticket.objects.create(
         hospital_id=user.hospital_id,
         visit=visit,
         service=service,
-        date=today,
+        date=visit.date,
         letter=service.ticket_letter,
         number=(last or 0) + 1,
         created_by=user,
@@ -185,7 +215,7 @@ def finish(user, room, pk, next_service=None):
     )
     if next_service is None:
         return None
-    return issue_ticket(user, ticket.visit.patient_id, next_service)[0]
+    return _issue(user, ticket.visit, next_service)[0]
 
 
 @transaction.atomic

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Give a ticket" %}{% endblock %}
+{% block content %}
+  <h1>{% translate "Give a ticket" %}</h1>
+  {% if services %}
+    <form method="post" class="stack">
+      {% csrf_token %}
+      <input type="hidden" name="form_token" value="{{ form_token }}">
+      {{ form.language.as_field_group }}
+      {{ form.service.errors }}
+      <p>{% translate "Choose the service the patient needs:" %}</p>
+      <div class="choices big">
+        {% for service in services %}<button name="service" value="{{ service.pk }}">{{ service }}</button>{% endfor %}
+      </div>
+    </form>
+  {% else %}
+    <p>{% translate "No service is open. Ask the person who manages HOSFLOW to add one." %}</p>
+  {% endif %}
+
+  {% if tickets %}
+    <h2>{% translate "Latest tickets still waiting" %}</h2>
+    <ul>
+      {% for ticket in tickets %}
+        <li><a href="{% url 'queues:ticket' ticket.pk %}">{{ ticket.reference }}</a> · {{ ticket.service.name }} · {{ ticket.created_at|date:"H:i" }}
+          <form method="post" action="{% url 'queues:ticket_cancel' ticket.pk %}" class="inline">{% csrf_token %}<button class="secondary">{% translate "Cancel this ticket" %}</button></form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %}

@@ -5,7 +5,7 @@ from .models import Hospital, Room, Service
 
 @admin.register(Hospital)
 class HospitalAdmin(admin.ModelAdmin):
-    list_display = ['name', 'created_at']
+    list_display = ['name', 'registers_patients', 'created_at']
     search_fields = ['name']
 
 

@@ -1078,3 +1078,27 @@ msgstr "Nta cyahindutse. Ibi bibaho iyo umuntu yinjiye cyangwa asohotse ahandi m
 #: templates/403_csrf.html:7
 msgid "Go to the start page"
 msgstr "Jya ku rupapuro rubanza"
+
+#: hospitals/models.py:17
+msgid "register patients"
+msgstr ""
+
+#: hospitals/models.py:20
+msgid "Untick for \"queue only\": tickets are given without asking who the patient is. Existing patient records are kept but cannot be opened."
+msgstr ""
+
+#: queues/forms.py:23
+msgid "Ticket language"
+msgstr "Ururimi rw'itike"
+
+#: queues/models.py:23
+msgid "ticket language"
+msgstr ""
+
+#: queues/templates/queues/quick_ticket.html:12
+msgid "Choose the service the patient needs:"
+msgstr "Hitamo serivisi umurwayi akeneye:"
+
+#: queues/templates/queues/quick_ticket.html:22
+msgid "Latest tickets still waiting"
+msgstr "Amatike aheruka agitegereje"

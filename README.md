@@ -63,6 +63,13 @@ python manage.py runserver
 
 The rules of each app are in its `services.py`; views only handle pages.
 
+## Queue only
+
+A hospital that already registers patients elsewhere can use HOSFLOW just for
+the queue. In `/admin/`, open the hospital and untick **Register patients**.
+Reception then gives tickets without asking who the patient is, and no names
+are stored or shown. Tick it again to return; nothing is deleted.
+
 ## SMS (optional)
 
 Patients who agree get an SMS with their number, and another when at most three

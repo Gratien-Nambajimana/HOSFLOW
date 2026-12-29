@@ -1,1 +1,1 @@
-{% load i18n %}{% if patient.full_name %}{{ patient.full_name }}{% else %}{% translate "Identity unknown" %}{% endif %}
+{% load i18n %}{% if not patient %}—{% elif patient.full_name %}{{ patient.full_name }}{% else %}{% translate "Identity unknown" %}{% endif %}
