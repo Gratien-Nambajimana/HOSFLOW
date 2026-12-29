@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ patient.reference }}{% endblock %}
+{% block content %}
+  <h1>{{ patient.reference }}</h1>
+  <dl>
+    <dt>{% translate "Name" %}</dt>
+    <dd>{% if patient.full_name %}{{ patient.full_name }}{% else %}{% translate "Identity unknown" %}{% endif %}</dd>
+    <dt>{% translate "Date of birth" %}</dt>
+    <dd>{{ patient.date_of_birth|default:"—" }}{% if patient.is_birth_date_estimated %} ({% translate "estimated" %}){% endif %}</dd>
+    <dt>{% translate "Sex" %}</dt>
+    <dd>{{ patient.get_sex_display|default:"—" }}</dd>
+    <dt>{% translate "Phone number" %}</dt>
+    <dd>{{ patient.phone|default:"—" }}</dd>
+    <dt>{% translate "Preferred language" %}</dt>
+    <dd>{{ patient.get_preferred_language_display }}</dd>
+  </dl>
+  <p><a class="button" href="{% url 'patients:update' patient.pk %}">{% translate "Edit" %}</a></p>
+{% endblock %}

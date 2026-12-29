@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if form.instance.pk %}{{ form.instance.reference }}{% else %}{% translate "Register a patient" %}{% endif %}{% endblock %}
+{% block content %}
+  <h1>{% if form.instance.pk %}{% translate "Edit patient" %} {{ form.instance.reference }}{% else %}{% translate "Register a patient" %}{% endif %}</h1>
+  <form method="post" class="stack" autocomplete="off">
+    {% csrf_token %}
+    {% if duplicates %}
+      <section class="warning" role="alert">
+        <h2>{% translate "Is this the same person?" %}</h2>
+        <p>{% translate "Similar patients are already registered. If one of them is this person, open that record instead of saving." %}</p>
+        {% include "patients/_table.html" with patients=duplicates new_tab=True %}
+      </section>
+      {% for pk in reviewed %}<input type="hidden" name="reviewed" value="{{ pk }}">{% endfor %}
+    {% endif %}
+    {{ form.as_div }}
+    <button>{% if duplicates %}{% translate "This is a different person: save" %}{% else %}{% translate "Save" %}{% endif %}</button>
+    <a href="{% url 'patients:search' %}">{% translate "Cancel" %}</a>
+  </form>
+{% endblock %}

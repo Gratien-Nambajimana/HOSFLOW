@@ -1,0 +1,21 @@
+{% load i18n %}
+<table>
+  <thead>
+    <tr>
+      <th>{% translate "Number" %}</th>
+      <th>{% translate "Name" %}</th>
+      <th>{% translate "Date of birth" %}</th>
+      <th>{% translate "Sex" %}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for patient in patients %}
+      <tr>
+        <td><a href="{% url 'patients:detail' patient.pk %}"{% if new_tab %} target="_blank" rel="noopener"{% endif %}>{{ patient.reference }}</a></td>
+        <td>{% if patient.full_name %}{{ patient.full_name }}{% else %}{% translate "Identity unknown" %}{% endif %}</td>
+        <td>{{ patient.date_of_birth|default:"—" }}{% if patient.is_birth_date_estimated %} ({% translate "estimated" %}){% endif %}</td>
+        <td>{{ patient.get_sex_display|default:"—" }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>

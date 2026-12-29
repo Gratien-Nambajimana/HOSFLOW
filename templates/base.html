@@ -1,0 +1,27 @@
+{% load i18n static %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}HOSFLOW{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/hosflow.css' %}">
+</head>
+<body>
+  <header>
+    <strong>HOSFLOW</strong>
+    {% if user.is_authenticated %}
+      <nav>
+        <a href="{% url 'patients:search' %}">{% translate "Patients" %}</a>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="plain">{% translate "Log out" %} ({{ user.get_username }})</button>
+        </form>
+      </nav>
+    {% endif %}
+  </header>
+  <main>
+    {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

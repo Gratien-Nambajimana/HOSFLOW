@@ -1,0 +1,12 @@
+from django.urls import path
+
+from . import views
+
+app_name = 'patients'
+
+urlpatterns = [
+    path('', views.PatientSearchView.as_view(), name='search'),
+    path('new/', views.PatientCreateView.as_view(), name='create'),
+    path('<int:pk>/', views.PatientDetailView.as_view(), name='detail'),
+    path('<int:pk>/edit/', views.PatientUpdateView.as_view(), name='update'),
+]

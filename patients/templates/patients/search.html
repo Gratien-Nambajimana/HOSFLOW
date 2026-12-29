@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Find a patient" %}{% endblock %}
+{% block content %}
+  <h1>{% translate "Find a patient" %}</h1>
+  <form method="post" class="stack" autocomplete="off">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button>{% translate "Search" %}</button>
+  </form>
+
+  {% if searched %}
+    {% if patients %}
+      {% include "patients/_table.html" %}
+      {% if has_more %}<p>{% translate "More patients match. Type more to narrow the search." %}</p>{% endif %}
+    {% else %}
+      <p>{% translate "No patient found." %}</p>
+    {% endif %}
+    <p><a class="button" href="{% url 'patients:create' %}">{% translate "Register a new patient" %}</a></p>
+  {% else %}
+    <p>{% translate "Search first. If the patient is not found, you can register them." %}</p>
+  {% endif %}
+{% endblock %}

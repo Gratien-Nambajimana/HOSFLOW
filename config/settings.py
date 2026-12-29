@@ -44,9 +44,10 @@ SESSION_COOKIE_SECURE = USE_HTTPS
 CSRF_COOKIE_SECURE = USE_HTTPS
 
 # Reception computers are shared: log out when the browser closes or after
-# 8 hours, whichever comes first.
+# 30 minutes without activity, whichever comes first.
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
-SESSION_COOKIE_AGE = 60 * 60 * 8
+SESSION_COOKIE_AGE = 60 * 30
+SESSION_SAVE_EVERY_REQUEST = True
 
 
 # Application definition
@@ -63,6 +64,8 @@ INSTALLED_APPS = [
 
     'hospitals',
     'accounts',
+    'audit',
+    'patients',
 ]
 
 MIDDLEWARE = [
@@ -115,6 +118,10 @@ else:
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
 AUTH_USER_MODEL = 'accounts.User'
+
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'patients:search'
+LOGOUT_REDIRECT_URL = 'login'
 
 AUTH_PASSWORD_VALIDATORS = [
     {
