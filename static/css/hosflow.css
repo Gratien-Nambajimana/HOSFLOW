@@ -20,3 +20,13 @@ dd { margin: 0 0 .75rem; }
 .helptext { color: #4a5863; }
 .notice, .warning { padding: .75rem 1rem; border-left: .3rem solid #1d7a46; background: #e5f4eb; }
 .warning { border-color: #c47f00; background: #fff5de; margin-bottom: 1rem; }
+.stack [type=radio] { display: inline; width: auto; margin-right: .5rem; }
+.ticket { width: 72mm; padding: 4mm; text-align: center; color: #000; background: #fff; border: 1px dashed #7b8a97; }
+.ticket p { margin: .3rem 0; }
+.ticket .ticket-number { font-size: 3.5rem; font-weight: 700; line-height: 1.1; }
+@media print {
+  body { background: #fff; }
+  header, .notice, .no-print { display: none; }
+  main { margin: 0; padding: 0; }
+  .ticket { border: 0; }
+}

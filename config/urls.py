@@ -24,5 +24,6 @@ urlpatterns = [
     path('login/', LoginView.as_view(), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
     path('patients/', include('patients.urls')),
+    path('queues/', include('queues.urls')),
     path('admin/', admin.site.urls),
 ]

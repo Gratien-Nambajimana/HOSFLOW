@@ -10,7 +10,7 @@ from django.db.models import Max, Q
 
 from audit.models import AuditLog
 from audit.services import record
-from hospitals.models import Hospital
+from hospitals.services import lock_hospital
 
 from .models import Patient, comparison_key
 
@@ -102,15 +102,6 @@ def _check_duplicates(patient, reviewed):
         raise PossibleDuplicates(unreviewed)
 
 
-def _lock_hospital(hospital_id):
-    """Make other registrations wait, so two desks cannot clash.
-
-    PostgreSQL locks the row. SQLite ignores this, which is one reason it is
-    used only for early development.
-    """
-    Hospital.objects.select_for_update().get(pk=hospital_id)
-
-
 @transaction.atomic
 def register_patient(patient, user, reviewed=(), form_token=None):
     """Save a new patient. `reviewed` holds the IDs of similar patients that
@@ -118,7 +109,7 @@ def register_patient(patient, user, reviewed=(), form_token=None):
 
     If the same form was already saved, return that patient instead.
     """
-    _lock_hospital(user.hospital_id)
+    lock_hospital(user.hospital_id)
     if form_token:
         saved = Patient.objects.filter(form_token=form_token).first()
         if saved is None:
@@ -146,7 +137,7 @@ def update_patient(patient, user, changed_fields, version, reviewed=()):
 
     `version` is the patient's version when the form was opened.
     """
-    _lock_hospital(user.hospital_id)
+    lock_hospital(user.hospital_id)
     current = Patient.objects.values_list('version', flat=True).get(pk=patient.pk)
     if str(version) != str(current):
         raise EditConflict
@@ -166,7 +157,7 @@ def hide_patient(pk, user, reason):
 
     Raises Patient.DoesNotExist if it is already hidden.
     """
-    _lock_hospital(user.hospital_id)
+    lock_hospital(user.hospital_id)
     patient = patients_for(user).get(pk=pk)
     patient.is_active = False
     patient.version += 1  # an edit form that is still open must not save

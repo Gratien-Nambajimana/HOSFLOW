@@ -15,6 +15,7 @@
     <dt>{% translate "Preferred language" %}</dt>
     <dd>{{ patient.get_preferred_language_display }}</dd>
   </dl>
-  <p><a class="button" href="{% url 'patients:update' patient.pk %}">{% translate "Edit" %}</a>
+  <p><a class="button" href="{% url 'queues:ticket_create' patient.pk %}">{% translate "Give a ticket" %}</a>
+    <a class="button" href="{% url 'patients:update' patient.pk %}">{% translate "Edit" %}</a>
     <a href="{% url 'patients:hide' patient.pk %}">{% translate "Hide this record" %}</a></p>
 {% endblock %}

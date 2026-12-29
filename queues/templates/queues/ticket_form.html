@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Give a ticket" %}{% endblock %}
+{% block content %}
+  <h1>{% translate "Give a ticket" %}</h1>
+  <p>{{ patient.reference }} · {% if patient.full_name %}{{ patient.full_name }}{% else %}{% translate "Identity unknown" %}{% endif %}</p>
+
+  {% if tickets %}
+    <h2>{% translate "Today's tickets" %}</h2>
+    <ul>
+      {% for ticket in tickets %}
+        <li><a href="{% url 'queues:ticket' ticket.pk %}">{{ ticket.reference }}</a> · {{ ticket.service.name }} · {{ ticket.get_status_display }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if form.fields.service.queryset %}
+    <form method="post" class="stack">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <button>{% translate "Give ticket" %}</button>
+      <a href="{% url 'patients:detail' patient.pk %}">{% translate "Cancel" %}</a>
+    </form>
+  {% else %}
+    <p>{% translate "No service is open. Ask the person who manages HOSFLOW to add one." %}</p>
+  {% endif %}
+{% endblock %}

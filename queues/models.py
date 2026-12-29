@@ -1,0 +1,99 @@
+from django.conf import settings
+from django.db import models
+from django.db.models import Q
+from django.utils.translation import gettext_lazy as _
+
+
+class Visit(models.Model):
+    """One patient's day at the hospital. It can include several tickets."""
+
+    patient = models.ForeignKey(
+        'patients.Patient',
+        verbose_name=_('patient'),
+        on_delete=models.PROTECT,
+        related_name='visits',
+    )
+    date = models.DateField(_('date'))
+
+    class Meta:
+        verbose_name = _('visit')
+        verbose_name_plural = _('visits')
+        ordering = ['-date']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['patient', 'date'], name='one_visit_per_patient_per_day'
+            ),
+        ]
+
+    def __str__(self):
+        return f'{self.patient} {self.date}'
+
+
+class Ticket(models.Model):
+    """One place in one queue, such as A-042."""
+
+    class Status(models.TextChoices):
+        WAITING = 'waiting', _('Waiting')
+        CALLED = 'called', _('Called')
+        SERVING = 'serving', _('Being served')
+        FINISHED = 'finished', _('Finished')
+        MISSED = 'missed', _('Did not come')
+
+    OPEN_STATUSES = [Status.WAITING, Status.CALLED, Status.SERVING]
+
+    hospital = models.ForeignKey(
+        'hospitals.Hospital',
+        verbose_name=_('hospital'),
+        on_delete=models.PROTECT,
+        related_name='tickets',
+    )
+    visit = models.ForeignKey(
+        Visit,
+        verbose_name=_('visit'),
+        on_delete=models.PROTECT,
+        related_name='tickets',
+    )
+    service = models.ForeignKey(
+        'hospitals.Service',
+        verbose_name=_('service'),
+        on_delete=models.PROTECT,
+        related_name='tickets',
+    )
+    date = models.DateField(_('date'))
+    # Copied from the service: a printed ticket must stay correct even if the
+    # service is given another letter later.
+    letter = models.CharField(_('letter'), max_length=1)
+    number = models.PositiveIntegerField(_('number'))
+    status = models.CharField(
+        _('status'), max_length=10, choices=Status.choices, default=Status.WAITING
+    )
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name=_('issued by'),
+        on_delete=models.PROTECT,
+        related_name='+',
+    )
+    created_at = models.DateTimeField(_('issued at'), auto_now_add=True)
+
+    class Meta:
+        verbose_name = _('ticket')
+        verbose_name_plural = _('tickets')
+        ordering = ['created_at', 'pk']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['hospital', 'date', 'letter', 'number'],
+                name='unique_ticket_per_day',
+            ),
+            models.UniqueConstraint(
+                fields=['visit', 'service'],
+                condition=Q(status__in=['waiting', 'called', 'serving']),
+                name='one_open_ticket_per_service',
+            ),
+        ]
+
+    @property
+    def reference(self):
+        return f'{self.letter}-{self.number:03d}'
+
+    def __str__(self):
+        return self.reference

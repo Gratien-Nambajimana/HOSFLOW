@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{{ ticket.reference }}{% endblock %}
+{% block content %}
+  <section class="ticket" lang="{{ language }}">
+    <p>{{ ticket.hospital.name }}</p>
+    <p>{{ texts.your_number }}</p>
+    <p class="ticket-number">{{ ticket.reference }}</p>
+    <p><strong>{{ service_name }}</strong></p>
+    <p>{{ texts.wait }}</p>
+    <p>{{ ticket.created_at|date:"d/m/Y H:i" }}</p>
+  </section>
+  <p class="no-print">
+    <button type="button" data-print>{% translate "Print" %}</button>
+    <a href="{% url 'patients:search' %}">{% translate "Next patient" %}</a>
+  </p>
+  <script src="{% static 'js/print.js' %}" defer></script>
+{% endblock %}
