@@ -52,6 +52,13 @@ class PatientForm(forms.ModelForm):
         return phone
 
 
+class HidePatientForm(forms.Form):
+    reason = forms.ChoiceField(
+        label=_('Reason'),
+        choices=[('', _('Choose a reason'))] + Patient.HideReason.choices,
+    )
+
+
 class PatientSearchForm(forms.Form):
     query = forms.CharField(
         label=_('Name, phone number or patient number'),

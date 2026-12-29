@@ -9,6 +9,7 @@ a { color: #0b5563; }
 label { font-weight: 600; }
 input:not([type=checkbox], [type=hidden]), select { display: block; box-sizing: border-box; width: 100%; padding: .55rem; font: inherit; border: 1px solid #7b8a97; border-radius: .3rem; }
 button, .button { display: inline-block; padding: .55rem 1.1rem; font: inherit; color: #fff; background: #0b5563; border: 0; border-radius: .3rem; text-decoration: none; cursor: pointer; }
+button.danger { background: #a11d1d; }
 button.plain { padding: 0; background: none; text-decoration: underline; }
 :focus-visible { outline: 3px solid #e09f1f; outline-offset: 2px; }
 table { width: 100%; margin: 1rem 0; border-collapse: collapse; background: #fff; }

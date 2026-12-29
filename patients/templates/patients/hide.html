@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ patient.reference }}{% endblock %}
+{% block content %}
+  <h1>{% translate "Hide patient" %} {{ patient.reference }}</h1>
+  <p>{% translate "The record will no longer appear in searches. It is not deleted, and your name and the reason are logged." %}</p>
+  <form method="post" class="stack">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button class="danger">{% translate "Hide this record" %}</button>
+    <a href="{% url 'patients:detail' patient.pk %}">{% translate "Cancel" %}</a>
+  </form>
+{% endblock %}

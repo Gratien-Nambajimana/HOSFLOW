@@ -7,7 +7,7 @@ from .models import AuditLog
 class AuditLogAdmin(admin.ModelAdmin):
     """Read-only: a logbook that can be edited proves nothing."""
 
-    list_display = ['created_at', 'user', 'action', 'record_type', 'record_id']
+    list_display = ['created_at', 'user', 'action', 'record_type', 'record_id', 'reason']
     list_filter = ['action', 'record_type', 'created_at']
     search_fields = ['user__username', '=record_id']
     list_select_related = ['user']

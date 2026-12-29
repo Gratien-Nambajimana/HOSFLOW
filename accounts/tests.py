@@ -1,7 +1,7 @@
 from django.contrib.auth import get_user_model
 from django.db import IntegrityError
 from django.db.models import ProtectedError
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from hospitals.models import Hospital
@@ -118,3 +118,44 @@ class UserAdminTests(TestCase):
         response = self.client.get(reverse('admin:index'))
         self.assertEqual(response.status_code, 302)
         self.assertIn(reverse('admin:login'), response.url)
+
+
+# These tests count attempts, so a fast password method is enough.
+@override_settings(
+    PASSWORD_HASHERS=['django.contrib.auth.hashers.MD5PasswordHasher']
+)
+class LoginLimitTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        hospital = Hospital.objects.create(name='Test Hospital')
+        cls.user = User.objects.create_user(
+            'reception1', password=PASSWORD, hospital=hospital,
+            role=User.Role.RECEPTIONIST,
+        )
+
+    def login(self, password, url='login', **extra):
+        data = {'username': 'reception1', 'password': password}
+        return self.client.post(reverse(url), data, **extra)
+
+    def test_login_is_paused_after_five_wrong_passwords(self):
+        for page in ('login', 'admin:login'):
+            with self.subTest(page=page):
+                computer = {'REMOTE_ADDR': '10.0.0.1' if page == 'login' else '10.0.0.2'}
+                for _ in range(5):
+                    response = self.login('wrong', page, **computer)
+                self.assertContains(response, 'Login paused', status_code=429)
+                self.assertEqual(self.login(PASSWORD, page, **computer).status_code, 429)
+
+    def test_another_computer_still_works(self):
+        for _ in range(5):
+            self.login('wrong', REMOTE_ADDR='10.0.0.1')
+        self.assertEqual(
+            self.login(PASSWORD, REMOTE_ADDR='10.0.0.2').status_code, 302
+        )
+
+    def test_correct_password_resets_the_count(self):
+        for _ in range(2):
+            for _ in range(4):
+                self.login('wrong')
+            self.assertEqual(self.login(PASSWORD).status_code, 302)
+            self.client.post(reverse('logout'))

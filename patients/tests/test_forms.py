@@ -34,6 +34,8 @@ class PatientFormTests(PatientTestCase):
             ('date_of_birth', 'yesterday'),
             ('phone', '12345'),
             ('phone', '0788 abc 456'),
+            ('phone', '+25078812345'),
+            ('phone', '+2507881234567'),
             ('sex', 'invalid'),
             ('preferred_language', 'de'),
         ]:
@@ -45,6 +47,13 @@ class PatientFormTests(PatientTestCase):
         self.assertFalse(
             self.errors(family_name='', given_name='', is_unidentified='on')
         )
+
+    def test_foreign_phone_is_accepted(self):
+        self.assertFalse(self.errors(phone='+32 470 12 34 56'))
+
+    def test_named_patient_cannot_be_marked_unknown(self):
+        self.assertIn('is_unidentified', self.errors(is_unidentified='on'))
+        self.assertFalse(self.errors(is_unidentified='on', family_name=''))
 
     def test_estimated_needs_a_date(self):
         self.assertIn(

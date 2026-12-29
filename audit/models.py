@@ -15,6 +15,7 @@ class AuditLog(models.Model):
         VIEWED = 'viewed', _('Viewed')
         UPDATED = 'updated', _('Updated')
         SEARCHED = 'searched', _('Searched')
+        HIDDEN = 'hidden', _('Hidden')
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -27,6 +28,8 @@ class AuditLog(models.Model):
     # Empty for a search, which is not about one record.
     record_id = models.PositiveBigIntegerField(_('record ID'), null=True, blank=True)
     changed_fields = models.JSONField(_('changed fields'), default=list, blank=True)
+    # A code chosen from a list, never free text, which could hold private details.
+    reason = models.CharField(_('reason'), max_length=30, blank=True)
     created_at = models.DateTimeField(_('time'), auto_now_add=True)
 
     class Meta:

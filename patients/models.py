@@ -1,4 +1,5 @@
 import datetime
+import unicodedata
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
@@ -20,6 +21,12 @@ def validate_name(value):
         )
 
 
+def comparison_key(name):
+    """Reduce a name to plain letters: "Émilien", "EMILIEN" become "emilien"."""
+    letters = unicodedata.normalize('NFKD', name)
+    return ''.join(c for c in letters if c.isalpha()).casefold()
+
+
 class Patient(models.Model):
     """Who a person is. Never store diagnoses, results or urgency here."""
 
@@ -31,6 +38,10 @@ class Patient(models.Model):
         KINYARWANDA = 'rw', 'Ikinyarwanda'
         ENGLISH = 'en', 'English'
         FRENCH = 'fr', 'Français'
+
+    class HideReason(models.TextChoices):
+        DUPLICATE = 'duplicate', _('Duplicate of another record')
+        MISTAKE = 'mistake', _('Registered by mistake')
 
     hospital = models.ForeignKey(
         'hospitals.Hospital',
@@ -47,6 +58,9 @@ class Patient(models.Model):
     given_name = models.CharField(
         _('given name'), max_length=100, blank=True, validators=[validate_name]
     )
+    # Filled in by save(), so that searches ignore accents and capitals.
+    family_name_key = models.CharField(max_length=400, blank=True, editable=False)
+    given_name_key = models.CharField(max_length=400, blank=True, editable=False)
     is_unidentified = models.BooleanField(
         _('identity unknown'),
         default=False,
@@ -61,7 +75,8 @@ class Patient(models.Model):
         _('phone number'),
         max_length=16,
         blank=True,
-        validators=[RegexValidator(r'^\+[1-9][0-9]{7,14}\Z')],
+        # International format. Rwandan numbers have 9 digits after +250.
+        validators=[RegexValidator(r'^\+(250[0-9]{9}|(?!250)[1-9][0-9]{7,14})\Z')],
     )
     preferred_language = models.CharField(
         _('preferred language'),
@@ -79,6 +94,10 @@ class Patient(models.Model):
         editable=False,
     )
     created_at = models.DateTimeField(_('registered at'), auto_now_add=True)
+    # Goes up with every edit, to notice when two people edit at once.
+    version = models.PositiveIntegerField(default=1, editable=False)
+    # Identifies one opened form, so a double click cannot register twice.
+    form_token = models.UUIDField(null=True, unique=True, editable=False)
 
     class Meta:
         verbose_name = _('patient')
@@ -110,8 +129,19 @@ class Patient(models.Model):
         # The reference only, so a name never slips into a log.
         return self.reference
 
+    def save(self, *args, update_fields=None, **kwargs):
+        self.family_name_key = comparison_key(self.family_name)
+        self.given_name_key = comparison_key(self.given_name)
+        if update_fields is not None:
+            update_fields = {*update_fields, 'family_name_key', 'given_name_key'}
+        super().save(*args, update_fields=update_fields, **kwargs)
+
     def clean(self):
         errors = {}
+        if self.is_unidentified and self.family_name and self.given_name:
+            errors['is_unidentified'] = _(
+                'Both names are filled in, so untick "identity unknown".'
+            )
         if self.date_of_birth:
             today = timezone.localdate()
             oldest = today - datetime.timedelta(days=MAX_AGE_YEARS * 366)

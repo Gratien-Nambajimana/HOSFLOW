@@ -85,7 +85,27 @@ class DuplicateTests(PatientTestCase):
         unknown = self.register(family_name='', given_name='', is_unidentified=True)
         unknown.family_name, unknown.given_name = 'Testfamily', 'Testgiven'
         with self.assertRaises(PossibleDuplicates):
-            update_patient(unknown, self.receptionist, ['family_name', 'given_name'])
+            update_patient(
+                unknown, self.receptionist, ['family_name', 'given_name'], version=1
+            )
+
+    def test_accents_and_capitals_are_ignored(self):
+        self.register(family_name='Émilien', given_name='Zoé')
+        for family, given in (('Emilien', 'Zoe'), ('ÉMILIEN', 'ZOÉ')):
+            with self.subTest(family=family), self.assertRaises(PossibleDuplicates):
+                self.register(family_name=family, given_name=given)
+
+    def test_misspelt_name_with_same_phone_and_birth_date(self):
+        same = {'phone': '+250788123456', 'date_of_birth': datetime.date(1990, 5, 17)}
+        self.register(**same)
+        with self.assertRaises(PossibleDuplicates):
+            self.register(family_name='Tesfamily', given_name='Tesgiven', **same)
+
+    def test_family_members_can_share_a_phone(self):
+        self.register(phone='+250788123456', date_of_birth=datetime.date(1990, 5, 17))
+        self.register(family_name='Child', given_name='Invented',
+                      phone='+250788123456', date_of_birth=datetime.date(2020, 1, 2))
+        self.assertEqual(Patient.objects.count(), 2)
 
 
 class SearchTests(PatientTestCase):
@@ -99,6 +119,13 @@ class SearchTests(PatientTestCase):
                 self.assertEqual(
                     list(search_patients(self.receptionist, query)), [self.patient]
                 )
+
+    def test_search_ignores_accents(self):
+        patient = self.register(family_name='Émilien', given_name='Zoé')
+        self.assertEqual(list(search_patients(self.receptionist, 'emil zoe')), [patient])
+
+    def test_search_without_letters_finds_nobody(self):
+        self.assertFalse(search_patients(self.receptionist, '--').exists())
 
     def test_never_finds_other_hospital_or_hidden_patients(self):
         self.assertFalse(search_patients(self.other_receptionist, 'Test').exists())

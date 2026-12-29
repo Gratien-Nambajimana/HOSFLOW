@@ -5,6 +5,18 @@
   <h1>{% if form.instance.pk %}{% translate "Edit patient" %} {{ form.instance.reference }}{% else %}{% translate "Register a patient" %}{% endif %}</h1>
   <form method="post" class="stack" autocomplete="off">
     {% csrf_token %}
+    {% if form.instance.pk %}
+      <input type="hidden" name="version" value="{{ version }}">
+    {% else %}
+      <input type="hidden" name="form_token" value="{{ form_token }}">
+    {% endif %}
+    {% if conflict %}
+      <section class="warning" role="alert">
+        <h2>{% translate "Not saved: this patient was just changed" %}</h2>
+        <p>{% translate "Someone else edited this patient while your form was open. Open the latest version and make your change again." %}</p>
+        <p><a href="{% url 'patients:update' form.instance.pk %}">{% translate "Open the latest version" %}</a></p>
+      </section>
+    {% endif %}
     {% if duplicates %}
       <section class="warning" role="alert">
         <h2>{% translate "Is this the same person?" %}</h2>

@@ -12,10 +12,15 @@ from audit.models import AuditLog
 from audit.services import record
 from hospitals.models import Hospital
 
-from .models import Patient
+from .models import Patient, comparison_key
 
 MAX_RESULTS = 20
-IDENTITY_FIELDS = {'family_name', 'given_name', 'date_of_birth'}
+IDENTITY_FIELDS = {'family_name', 'given_name', 'date_of_birth', 'phone'}
+# If all of these match, a repeated form is a double click.
+FORM_FIELDS = [
+    'family_name', 'given_name', 'is_unidentified', 'date_of_birth',
+    'is_birth_date_estimated', 'sex', 'phone', 'preferred_language',
+]
 
 
 class PossibleDuplicates(Exception):
@@ -24,6 +29,10 @@ class PossibleDuplicates(Exception):
     def __init__(self, patients):
         super().__init__('Possible duplicate patients')
         self.patients = patients
+
+
+class EditConflict(Exception):
+    """Someone else changed the patient after this form was opened."""
 
 
 def normalise_phone(value):
@@ -51,28 +60,35 @@ def search_patients(user, query):
     elif re.fullmatch(r'[+0-9][0-9\s().-]*', query):
         found = patients.filter(phone=normalise_phone(query))
     else:
-        found = patients
-        for word in query.split():
+        keys = [key for word in query.split() if (key := comparison_key(word))]
+        found = patients if keys else patients.none()
+        for key in keys:
             found = found.filter(
-                Q(family_name__icontains=word) | Q(given_name__icontains=word)
+                Q(family_name_key__contains=key) | Q(given_name_key__contains=key)
             )
     record(user, AuditLog.Action.SEARCHED, Patient)
     return found
 
 
 def find_possible_duplicates(patient):
-    """Same names in either order, or one same name with the same birth date."""
-    family, given = patient.family_name, patient.given_name
-    if not (family and given):
-        return Patient.objects.none()
-    similar = Q(family_name__iexact=family, given_name__iexact=given) | Q(
-        family_name__iexact=given, given_name__iexact=family
-    )
+    """Find similar patients, ignoring accents and capitals in names.
+
+    Similar means the same names in either order, or the same birth date
+    together with one same name or the same phone number.
+    """
+    family = comparison_key(patient.family_name)
+    given = comparison_key(patient.given_name)
+    similar = Q(pk__in=[])  # matches nobody
+    if family and given:
+        similar |= Q(family_name_key=family, given_name_key=given)
+        similar |= Q(family_name_key=given, given_name_key=family)
     if patient.date_of_birth:
-        one_name = Q()
-        for name in (family, given):
-            one_name |= Q(family_name__iexact=name) | Q(given_name__iexact=name)
-        similar |= one_name & Q(date_of_birth=patient.date_of_birth)
+        same_detail = Q(pk__in=[])
+        for name in filter(None, (family, given)):
+            same_detail |= Q(family_name_key=name) | Q(given_name_key=name)
+        if patient.phone:
+            same_detail |= Q(phone=patient.phone)
+        similar |= same_detail & Q(date_of_birth=patient.date_of_birth)
     return Patient.objects.filter(
         similar, hospital_id=patient.hospital_id, is_active=True
     ).exclude(pk=patient.pk)
@@ -96,10 +112,22 @@ def _lock_hospital(hospital_id):
 
 
 @transaction.atomic
-def register_patient(patient, user, reviewed=()):
+def register_patient(patient, user, reviewed=(), form_token=None):
     """Save a new patient. `reviewed` holds the IDs of similar patients that
-    staff have already seen and judged to be different people."""
+    staff have already seen and judged to be different people.
+
+    If the same form was already saved, return that patient instead.
+    """
     _lock_hospital(user.hospital_id)
+    if form_token:
+        saved = Patient.objects.filter(form_token=form_token).first()
+        if saved is None:
+            patient.form_token = form_token
+        elif saved.is_active and saved.created_by_id == user.pk and all(
+            getattr(saved, name) == getattr(patient, name) for name in FORM_FIELDS
+        ):
+            return saved
+        # Otherwise the form was reused for someone else: register normally.
     patient.hospital_id = user.hospital_id
     patient.created_by = user
     _check_duplicates(patient, reviewed)
@@ -113,13 +141,34 @@ def register_patient(patient, user, reviewed=()):
 
 
 @transaction.atomic
-def update_patient(patient, user, changed_fields, reviewed=()):
-    """Save only the fields that changed, and log which ones they were."""
+def update_patient(patient, user, changed_fields, version, reviewed=()):
+    """Save only the fields that changed, and log which ones they were.
+
+    `version` is the patient's version when the form was opened.
+    """
+    _lock_hospital(user.hospital_id)
+    current = Patient.objects.values_list('version', flat=True).get(pk=patient.pk)
+    if str(version) != str(current):
+        raise EditConflict
     if not changed_fields:
         return patient
-    _lock_hospital(user.hospital_id)
     if IDENTITY_FIELDS & set(changed_fields):
         _check_duplicates(patient, reviewed)
-    patient.save(update_fields=changed_fields)
+    patient.version = current + 1
+    patient.save(update_fields=[*changed_fields, 'version'])
     record(user, AuditLog.Action.UPDATED, Patient, patient.pk, changed_fields)
     return patient
+
+
+@transaction.atomic
+def hide_patient(pk, user, reason):
+    """Remove a mistaken record from searches without deleting it.
+
+    Raises Patient.DoesNotExist if it is already hidden.
+    """
+    _lock_hospital(user.hospital_id)
+    patient = patients_for(user).get(pk=pk)
+    patient.is_active = False
+    patient.version += 1  # an edit form that is still open must not save
+    patient.save(update_fields=['is_active', 'version'])
+    record(user, AuditLog.Action.HIDDEN, Patient, patient.pk, reason=reason)
